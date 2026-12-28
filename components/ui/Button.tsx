@@ -33,9 +33,9 @@ export function Button({
 
   const variantClasses = {
     success: 'bg-gradient-to-r from-[#11998e] to-[#38ef7d] shadow-success-glow hover:scale-105 text-white',
-    action: 'bg-gradient-to-r from-[#667eea] to-[#764ba2] shadow-action-glow hover:scale-105 text-white',
+    action: 'bg-ink hover:bg-black text-white',
     history: 'bg-gradient-to-r from-[#c471f5] to-[#fa71cd] shadow-history-glow hover:scale-105 text-white',
-    outline: 'border-2 border-glass-border hover:border-[#667eea] bg-transparent text-text-primary hover:bg-surface',
+    outline: 'border-2 border-glass-border hover:border-ink bg-transparent text-text-primary hover:bg-surface',
   };
 
   const combinedClasses = cn(

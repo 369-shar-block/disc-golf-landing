@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
+import { PITCH } from "@/lib/pitch";
+import { StoreButtons } from "@/components/site/StoreButtons";
 import { formatDate, getAllPosts, getPost } from "@/lib/blog";
 import { APP_ID, AUTHOR, JsonLd, ORGANIZATION_ID, SITE_URL, breadcrumbSchema, faqSchema } from "@/lib/seo";
 import { mdxComponents } from "@/components/site/mdx";
@@ -39,6 +41,9 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   const post = getPost(slug);
   if (!post) notFound();
 
+  const pitch = PITCH[post.slug];
+  const faqs = [...(pitch ? [{ question: pitch.q, answer: pitch.a }] : []), ...(post.faqs ?? [])];
+
   const crumbs = [
     { name: "Home", path: "/" },
     { name: "Guides", path: "/blog" },
@@ -46,6 +51,7 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
   ];
   const related = getAllPosts()
     .filter((p) => p.slug !== post.slug)
+    .sort((a, b) => Number(b.category === post.category) - Number(a.category === post.category))
     .slice(0, 3);
   const article = {
     "@context": "https://schema.org",
@@ -63,61 +69,53 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
 
   return (
     <>
-      <JsonLd data={[article, breadcrumbSchema(crumbs), ...(post.faqs?.length ? [faqSchema(post.faqs)] : [])]} />
+      <JsonLd data={[article, breadcrumbSchema(crumbs), ...(faqs.length ? [faqSchema(faqs)] : [])]} />
       <article>
-        <header className="relative overflow-hidden border-b border-line">
-          <div className="lab-grid pointer-events-none absolute inset-0" />
-          <div className="relative mx-auto max-w-3xl px-5 pb-14 pt-12 sm:px-8 sm:pt-16">
-            <Breadcrumbs items={crumbs.slice(0, 2)} />
-            <p className="label mt-8 text-cyan-400">{post.category}</p>
-            <h1 className="mt-4 text-[38px] font-bold leading-[1.08] tracking-tight text-white sm:text-[52px]">{post.title}</h1>
-            <p className="mt-5 text-[18px] leading-relaxed text-fog-200">{post.description}</p>
-            <p className="mt-7 flex flex-wrap gap-x-5 gap-y-1 font-mono text-[11px] uppercase tracking-label text-fog-400">
-              <span>{post.author}</span>
-              <span>
-                {post.updated ? "Updated " : "Published "}
-                <time dateTime={post.updated ?? post.date}>{formatDate(post.updated ?? post.date)}</time>
-              </span>
-              <span>{post.readingMinutes} min read</span>
-            </p>
-          </div>
+        <header className="mx-auto max-w-3xl px-6 pb-6 pt-14 sm:px-8 sm:pt-20">
+          <Breadcrumbs items={crumbs.slice(0, 2)} />
+          <h1 className="display mt-6 text-[38px] sm:text-[56px]">{post.title}</h1>
+          <p className="lede mt-6">{post.description}</p>
+          <p className="mt-8 border-t border-line pt-5 text-[14px] text-mute">
+            {post.author}. {post.updated ? "Updated " : ""}
+            <time dateTime={post.updated ?? post.date}>{formatDate(post.updated ?? post.date)}</time>. {post.readingMinutes} min read.
+          </p>
         </header>
         {post.draft && (
-          <p className="mx-auto mt-8 max-w-3xl rounded-xl border border-heat-400/40 bg-heat-400/10 px-5 py-3 font-mono text-[12px] uppercase tracking-label text-heat-400 sm:px-8">
+          <p className="mx-auto mt-8 max-w-3xl px-6 text-[14px] text-signal sm:px-8">
             Draft: only visible on your computer, not on the live site
           </p>
         )}
-        <div className="prose-lab mx-auto max-w-3xl px-5 py-12 sm:px-8">
+        <div className="article mx-auto max-w-3xl px-6 pb-12 pt-4 sm:px-8">
           <MDXRemote source={post.body} components={mdxComponents} options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }} />
         </div>
-        <div className="mx-auto max-w-3xl px-5 pb-12 sm:px-8">
-          <div className="panel flex gap-4 p-6">
-            <div className="flex h-12 w-12 flex-none items-center justify-center rounded-full border border-line bg-white/[0.04] font-display text-[18px] font-bold text-cyan-400">
-              {post.author.split(" ").map((w) => w[0]).join("")}
+        {pitch && (
+          <aside className="mx-auto mb-16 max-w-3xl px-6 sm:px-8">
+            <div className="rounded-[28px] bg-night px-7 py-12 text-center text-white sm:px-12 sm:py-16">
+              <h2 className="display !text-white text-[34px] sm:text-[44px]">{pitch.t}</h2>
+              <p className="mx-auto mt-5 max-w-xl text-[18px] leading-[1.55] text-white/75">{pitch.a}</p>
+              <StoreButtons invert where={`blog-pitch-${post.slug}`} className="mt-8 justify-center" />
+              <p className="mt-5 text-[14px] text-white/60">Free for 3 days. We make Disc Golf Form Analyzer.</p>
             </div>
-            <div>
-              <p className="text-[15px] font-semibold text-white">{post.author}</p>
-              {post.author === AUTHOR.name && (
-                <>
-                  <p className="font-mono text-[11px] uppercase tracking-label text-fog-400">{AUTHOR.role}</p>
-                  <p className="mt-2 text-[14px] leading-relaxed text-fog-400">{AUTHOR.bio}</p>
-                </>
-              )}
-            </div>
+          </aside>
+        )}
+        <div className="mx-auto max-w-3xl px-6 pb-12 sm:px-8">
+          <div className="border-t border-line pt-6">
+            <p className="text-[16px] font-medium text-ink">{post.author}</p>
+            {post.author === AUTHOR.name && <p className="mt-1 text-[16px] leading-[1.6] text-mute">{AUTHOR.bio}</p>}
           </div>
         </div>
-        {post.faqs?.length ? (
-          <section className="mx-auto max-w-3xl px-5 pb-16 sm:px-8">
-            <h2 className="mb-6 font-display text-[30px] font-bold uppercase tracking-tight text-white">Questions</h2>
-            <FaqList faqs={post.faqs} />
+        {faqs.length ? (
+          <section className="mx-auto max-w-3xl px-6 pb-16 sm:px-8">
+            <h2 className="display mb-6 text-[30px] sm:text-[34px]">Questions</h2>
+            <FaqList faqs={faqs} />
           </section>
         ) : null}
       </article>
       {related.length > 0 && (
-        <section className="border-t border-line">
-          <div className="wrap py-20">
-            <p className="label">Keep reading</p>
-            <div className="mt-8 grid gap-4 md:grid-cols-3">
+        <section>
+          <div className="wrap pb-28 pt-8">
+            <h2 className="display text-[30px] sm:text-[34px]">Keep reading</h2>
+            <div className="mt-10 grid gap-10 md:grid-cols-3">
               {related.map((p) => (
                 <PostCard key={p.slug} {...p} />
               ))}

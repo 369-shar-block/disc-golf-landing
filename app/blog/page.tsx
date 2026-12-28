@@ -34,26 +34,24 @@ export default function BlogIndex() {
           },
         ]}
       />
-      <section className="relative overflow-hidden">
-        <div className="lab-grid pointer-events-none absolute inset-0" />
-        <div className="wrap relative pb-16 pt-14 sm:pt-20">
-          <SectionHead
-            as="h1"
-            label="Guides"
-            title={<>Fix your form, <span className="text-gradient">one fault at a time.</span></>}
-            intro="Straight answers on disc golf technique: what each fault looks like, why it costs you distance, and how to fix it."
-          />
-        </div>
+      <section className="wrap pb-16 pt-16 sm:pb-24 sm:pt-24">
+        <SectionHead
+          as="h1"
+          align="center"
+          label="Guides"
+          title="Understand your throw."
+          intro="What each fault looks like, why it costs you distance, how to fix it, and how the technology that spots it works."
+        />
       </section>
       <section className="wrap pb-28">
         {posts.length ? (
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-x-12 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
             {posts.map((p) => (
               <PostCard key={p.slug} {...p} />
             ))}
           </div>
         ) : (
-          <div className="panel p-10 text-center text-fog-400">The first guides are on their way.</div>
+          <div className="panel p-10 text-center text-mute">The first guides are on their way.</div>
         )}
       </section>
       <FinalCta where="blog-index" />

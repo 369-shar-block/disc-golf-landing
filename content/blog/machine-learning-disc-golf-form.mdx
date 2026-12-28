@@ -1,0 +1,82 @@
+---
+title: "What Machine Learning Can See in a Disc Golf Throw"
+description: "What machine learning can and can't see in a disc golf throw: body positions, timing and sequence on one side, depth, blur and the disc itself on the other."
+date: "2026-12-28"
+author: "Tushar Saini"
+category: "Technology"
+faqs:
+  - question: "How is machine learning used in disc golf form analysis?"
+    answer: "Machine learning models learn from many example images what shoulders, hips, knees and wrists look like, then find those joints in each frame of your video. Following the joints over time shows positions, timing and the order in which your body moves, which can be compared with good form."
+  - question: "Can machine learning fix my disc golf form?"
+    answer: "No software fixes form. It can show you what your body did and point at the fault most likely to matter. The change comes from practicing one thing at a time and filming again to see if it worked."
+  - question: "Does machine learning measure how fast I throw?"
+    answer: "Not reliably from normal phone video. At 30 frames per second a hand or disc moving at 60 mph travels almost three feet between two frames, so the fastest moment is usually a blur. Disc speed is a job for a sensor disc or a radar gun."
+---
+
+<Answer>
+
+Machine learning can find your joints in every frame of a phone video and follow them through the throw. That makes positions, timing and sequence visible: when the hips open, whether the front leg holds, how close the disc stays to your chest. It is weak at anything that moves toward the camera, anything hidden behind your body, and the blurred instant of release. It sees nothing about the disc's spin or nose angle.
+
+</Answer>
+
+"Machine learning" gets used to sell almost everything now, so it is fair to ask what it actually does when you point it at a disc golf throw. I build [Disc Golf Form Analyzer](/technology), and the useful answer is a list of things it sees well and a list of things it does not.
+
+## What "learning" means here
+
+Nobody writes a rule that says what an elbow looks like. Elbows appear in long sleeves and short ones, in shadow, from behind, half hidden by a disc. A rule would break on the first cloudy day.
+
+Instead, a model is shown a very large number of pictures in which people have marked where the joints are. Over many rounds it adjusts itself until its own guesses land close to the marks. After that it can look at a picture it has never seen and say: the elbow is probably here, and this is how sure I am.
+
+Two parts of that sentence matter. **Probably**, because every joint is an estimate. And **how sure**, because good software uses that second number and stays quiet when it is low.
+
+## What it sees well
+
+### Positions across the picture
+
+If a joint moves left, right, up or down in the frame, tracking it is a solved problem in decent light. Knee bend at the plant from a side view, posture, how far the front foot travels: all of this is visible.
+
+### Order
+
+This is the underrated part. A backhand is a chain. The classic description of throwing is that the big segments near the center of the body start and the smaller ones follow, each building on the last ([Putnam 1993](https://doi.org/10.1016/0021-9290(93)90084-R)). A person watching at full speed sees one blur. Software that has the hips and shoulders in every frame can see which opened first.
+
+### The same thing, every time
+
+A friend helping you on the field gets tired, looks at the disc instead of your feet, and remembers the last throw best. A model looks at frame 41 with the same attention as frame 1.
+
+## What it sees badly
+
+### Depth
+
+A camera flattens the world. Reaching straight back away from the lens can look the same as barely reaching at all. Depth can be [estimated from one camera](/blog/how-one-phone-camera-sees-3d), and the estimate is useful, but it is always the least certain direction.
+
+### The fastest moment
+
+Here is the arithmetic. Sixty miles per hour is about 88 feet per second. At 30 frames per second, that is almost three feet between one frame and the next. At 240 frames per second it is about four inches. So on a normal phone clip, the hand at release is either a smear or missing. Bright light and a higher frame rate help more than any software can.
+
+### Hidden joints
+
+In a side-on backhand your own torso covers the throwing arm for part of the pull. The model has to fill that gap from the frames before and after. A person would too.
+
+### The disc
+
+A body model knows bodies. Spin, nose angle, launch angle and wobble belong to the disc, and a [sensor disc](/compare) measures them far better.
+
+## Seeing is not the same as judging
+
+Finding your joints is measurement. Saying "you are rounding" is judgement, and judgement needs a standard. This is where disc golf apps differ most, and where you should ask questions. Compared with what? Defined by whom? From which angle?
+
+This is the part we work on most. Instead of borrowing a rulebook, we do [our own research](/technology#research): we study real throws, on ordinary phone video, and look for what separates the ones that work from the ones that leak power.
+
+## How to use it without fooling yourself
+
+- **Look for the thing that repeats.** One throw can be a fluke. The same fault in five throws is your form.
+- **Check it on the video.** Pause at the moment the app is talking about. If you cannot see it, film again from another angle before you change anything.
+- **Change one thing.** Then film again. Too much feedback too often can get in the way of learning; the research on this is known as the guidance hypothesis ([Anderson et al. 2005](https://pmc.ncbi.nlm.nih.gov/articles/PMC1780106/)).
+
+<AppCallout feature="form-analysis" title="Find your one thing">
+
+Film a throw and get the main issue, why it happens, and a drill to work on.
+
+</AppCallout>
+
+If you want the step before this one, start with [how to film your throw](/blog/how-to-film-disc-golf-throw-for-form-analysis). Nothing on this page works on a dark clip with your feet cut off.

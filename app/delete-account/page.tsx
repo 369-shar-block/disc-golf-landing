@@ -7,7 +7,7 @@ export default function DeleteAccount() {
     <div className="min-h-screen text-text-primary">
       {/* Content */}
       <div className="max-w-4xl mx-auto px-6 py-12">
-        <h1 className="font-display text-5xl md:text-6xl font-bold uppercase tracking-tight text-white mb-4">
+        <h1 className="display text-[44px] sm:text-[64px] mb-4">
           Delete Your Account
         </h1>
         <p className="text-text-secondary mb-8">
@@ -90,7 +90,7 @@ export default function DeleteAccount() {
           </section>
 
           {/* Need Help */}
-          <section className="glass p-6 rounded-xl border-2 border-[#667eea]/30">
+          <section className="glass p-6 rounded-xl bg-surface">
             <h2 className="text-2xl font-bold text-text-primary mb-4">Need Help?</h2>
             <p className="mb-4">
               If you're having trouble deleting your account or have questions, please contact us:
@@ -98,8 +98,8 @@ export default function DeleteAccount() {
             <div className="space-y-2">
               <p>
                 <strong className="text-text-primary">Email:</strong>{' '}
-                <a href="mailto:369shar@gmail.com" className="text-[#667eea] hover:text-[#764ba2] transition-colors">
-                  369shar@gmail.com
+                <a href="mailto:support@axiomtrinitylabs.com" className="link">
+                  support@axiomtrinitylabs.com
                 </a>
               </p>
               <p className="text-sm">
@@ -112,7 +112,7 @@ export default function DeleteAccount() {
           <section className="text-sm">
             <p>
               For more information about how we handle your data, please see our{' '}
-              <Link href="/privacy" className="text-[#667eea] hover:text-[#764ba2] transition-colors underline">
+              <Link href="/privacy" className="link">
                 Privacy Policy
               </Link>.
             </p>

@@ -1,258 +1,135 @@
 import type { Metadata } from "next";
 import { APP, FAQS, JsonLd, faqSchema } from "@/lib/seo";
-import { ThrowViewer } from "@/components/site/ThrowViewer";
+import { NextUpdate } from "@/components/site/NextUpdate";
+import { ThrowVideo } from "@/components/site/ThrowVideo";
+import { Views } from "@/components/site/Views";
 import { StoreButtons } from "@/components/site/StoreButtons";
 import { FaqList } from "@/components/site/FaqList";
-import { FinalCta, MoreLink, Pricing, Reviews, SectionHead, Shot, TrustRow } from "@/components/site/blocks";
-import { CompareTable } from "@/components/site/CompareTable";
+import { FinalCta, MoreLink, Pricing, Reviews, SectionHead, TrustRow } from "@/components/site/blocks";
 import { LatestGuides } from "@/components/site/LatestGuides";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Disc Golf Form Analyzer: find the fault costing you distance",
-    description:
-      "Film one throw. Get graded against a real coach, see the fix and the drill, and rebuild the throw in 3D. iPhone and Android.",
+    title: "Disc Golf Form Analyzer: see what you felt",
+    description: "The most accurate disc golf form analysis, and the simplest to use. Film one throw on your phone and see what your body did, what to fix first, and the drill that fixes it.",
     url: "/",
   },
 };
 
-const STATS = [
-  { k: APP.accounts, v: "disc golfers signed up" },
+const NUMBERS = [
   { k: APP.throwsAnalyzed, v: "throws analyzed" },
-  { k: String(APP.faults), v: "coach-graded faults" },
-  { k: `${APP.ratingValue}★`, v: `${APP.ratingCount} App Store ratings` },
+  { k: APP.accounts, v: "disc golfers signed up" },
+  { k: `${APP.ratingValue}`, v: `on the App Store, ${APP.ratingCount} ratings` },
 ];
-
-const STEPS = [
-  {
-    n: "01",
-    t: "Film one throw",
-    d: "Any phone, any field. Side-on is best; behind and in front work too. Keep your whole body in frame and the phone steady.",
-  },
-  {
-    n: "02",
-    t: "Get graded against a coach",
-    d: "The app tracks your body frame by frame and checks it against a coach's ideal backhand or forehand. It only grades what your camera angle can actually show.",
-  },
-  {
-    n: "03",
-    t: "Fix it with a drill",
-    d: "You get the fault that matters most, why it costs you distance, and the coach's drill to fix it. Then spin the throw in 3D to see it yourself.",
-  },
-];
-
-function Check() {
-  return (
-    <svg viewBox="0 0 20 20" className="mt-1 h-4 w-4 flex-none text-cyan-400" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M4 10.5l3.5 3.5L16 6" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function Bullets({ items }: { items: string[] }) {
-  return (
-    <ul className="mt-7 grid gap-3 sm:grid-cols-2">
-      {items.map((i) => (
-        <li key={i} className="flex gap-3 text-[15px] text-fog-200">
-          <Check />
-          {i}
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export default function Home() {
   return (
     <>
       <JsonLd data={faqSchema(FAQS)} />
 
-      {/* ------------------------------------------------------------ hero */}
-      <section data-section="hero" className="relative overflow-hidden">
-        <div className="lab-grid pointer-events-none absolute inset-0" />
-        <div className="pointer-events-none absolute -top-40 right-[-10%] h-[36rem] w-[36rem] rounded-full bg-violet-500/10 blur-3xl" />
-        <div className="pointer-events-none absolute -left-40 top-20 h-[28rem] w-[28rem] rounded-full bg-cyan-400/10 blur-3xl" />
-        <div className="wrap relative grid items-center gap-12 pb-20 pt-12 sm:pt-16 lg:grid-cols-[1.05fr_0.95fr] lg:pb-28 lg:pt-20">
-          <div>
-            <p className="label">
-              <span className="text-cyan-400">●</span> Vision software for disc golf form · iPhone + Android
-            </p>
-            <h1 className="display mt-6 text-[52px] sm:text-[76px] lg:text-[88px]">
-              Find the fault <span className="text-gradient">costing you distance.</span>
-            </h1>
-            <p className="mt-6 max-w-xl text-[18px] leading-relaxed text-fog-200 sm:text-[19px]">
-              Film one throw on your phone. Disc Golf Form Analyzer grades your backhand or forehand against a real coach&apos;s
-              ideal form with vision software, then hands you the fix and the drill. Spin the throw in 3D to see it for yourself.
-            </p>
-            <StoreButtons where="hero" className="mt-9" />
-            <TrustRow className="mt-6" />
-          </div>
-          <div className="relative">
-            <div className="panel relative aspect-[4/5] overflow-hidden bg-gradient-to-b from-ink-800 to-ink-950 shadow-glow sm:aspect-[5/5] lg:aspect-[4/5]">
-              <ThrowViewer className="absolute inset-0" />
-            </div>
-            <p className="mt-3 text-center font-mono text-[10.5px] uppercase tracking-label text-fog-600">
-              A real backhand, rebuilt in 3D by the app
-            </p>
-          </div>
+      <section data-section="hero" className="wrap grid items-center gap-14 pb-20 pt-14 sm:pb-28 sm:pt-20 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20">
+        <div className="text-center lg:text-left">
+          <p className="text-[17px] font-medium text-ink">Disc Golf Form Analyzer</p>
+          <h1 className="display mt-3 text-[56px] sm:text-[84px] lg:text-[100px]">See what you felt.</h1>
+          <p className="lede mx-auto mt-6 max-w-[34rem] lg:mx-0">
+            The most accurate disc golf form analysis, and the simplest to use. Film one throw on your phone. See what your body did, what to fix first, and the drill that fixes it.
+          </p>
+          <StoreButtons where="hero" className="mt-9 justify-center lg:justify-start" />
+          <TrustRow className="mt-5" />
         </div>
+        <ThrowVideo priority className="mx-auto max-w-[300px] rounded-[32px] sm:max-w-[360px]" />
       </section>
 
-      {/* ------------------------------------------------------------ stats */}
-      <section data-section="stats" className="border-y border-line bg-ink-950/60">
-        <div className="wrap grid grid-cols-2 divide-line lg:grid-cols-4 lg:divide-x">
-          {STATS.map((s) => (
-            <div key={s.v} className="px-2 py-8 lg:px-8">
-              <p className="display text-[40px] sm:text-[48px]">{s.k}</p>
-              <p className="label mt-1">{s.v}</p>
+      <NextUpdate />
+
+      <section data-section="pose-estimation" className="wrap pt-28 text-center sm:pt-40">
+        <SectionHead
+          align="center"
+          title={<><span className="block">The most accurate.</span> And the simplest.</>}
+          intro="You film. It does the rest. No sensors to buy. No frames to mark. No numbers to decode. Computer vision follows every joint through every frame, and if your camera angle can't show something, it tells you instead of guessing."
+        />
+        <MoreLink href="/features/pose-estimation">Pose Estimation</MoreLink>
+      </section>
+
+      <section data-section="form-analysis" className="wrap grid gap-14 py-28 sm:py-40 lg:grid-cols-2 lg:gap-24">
+        <div>
+          <SectionHead
+            title="One thing to fix first."
+            intro="Ask ten players about your form and you get ten answers. Form Analysis gives you the one issue that matters most, why it happens, and a drill to take to the field."
+          />
+          <MoreLink href="/features/form-analysis">Form Analysis</MoreLink>
+        </div>
+        <dl className="divide-y divide-line border-y border-line">
+          {[
+            ["What's working", "The parts of your throw to leave alone."],
+            ["The main issue", "One priority, not a list of twenty."],
+            ["Why it happens", "The cause in your sequence, so it doesn't come back."],
+            ["The drill", "Something you can practice today."],
+          ].map(([t, d]) => (
+            <div key={t} className="py-6">
+              <dt className="text-[22px] font-semibold tracking-[-0.025em] text-ink">{t}</dt>
+              <dd className="mt-1 text-[17px] text-mute">{d}</dd>
             </div>
           ))}
+        </dl>
+      </section>
+
+      <section data-section="3d-throw" className="bg-night text-white">
+        <div className="wrap py-24 text-center sm:py-36">
+          <h2 className="display mx-auto max-w-3xl !text-white text-[40px] sm:text-[64px]">
+            <span className="block">Film it once.</span> See it from anywhere.
+          </h2>
+          <p className="lede mx-auto mt-5 max-w-2xl !text-white/70">
+            3D Throw turns one ordinary phone video into a body you can turn, slow down and compare. The view from above shows the pull your camera
+            never could.
+          </p>
+          <div className="mx-auto mt-14 max-w-[56rem]">
+            <Views />
+          </div>
+          <MoreLink href="/features/3d-throw" className="text-white">
+            3D Throw
+          </MoreLink>
         </div>
       </section>
 
-      {/* ------------------------------------------------------------ how it works */}
-      <section id="how-it-works" data-section="how-it-works" className="wrap scroll-mt-20 py-24 sm:py-32">
-        <SectionHead index="01" label="How it works" title={<>Three steps. <span className="text-gradient">One throw.</span></>} />
-        <ol className="mt-14 grid gap-4 md:grid-cols-3">
-          {STEPS.map((s) => (
-            <li key={s.n} className="panel relative p-7">
-              <p className="font-mono text-[12px] tracking-label text-cyan-400">{s.n}</p>
-              <h3 className="mt-6 text-[21px] font-semibold text-white">{s.t}</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-fog-400">{s.d}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* ------------------------------------------------------------ pose estimation */}
-      <section data-section="pose-estimation" className="border-t border-line">
-        <div className="wrap grid items-center gap-14 py-24 sm:py-32 lg:grid-cols-2">
-          <div>
-            <SectionHead
-              index="02"
-              label="Pose estimation"
-              title={<>Graded against <span className="text-gradient">a real coach.</span></>}
-              intro="Most apps compare you to a generic model. Disc Golf Form Analyzer checks your throw against a coach's ideal backhand and forehand, fault by fault, and shows your skeleton next to theirs."
-            />
-            <Bullets items={["Backhand and forehand", `${APP.faults} coach-defined faults`, "Your form next to the ideal", "Never grades what the camera can't see"]} />
-            <MoreLink href="/features/pose-estimation">How pose estimation works</MoreLink>
-          </div>
-          <div className="mx-auto w-full max-w-[340px]">
-            <Shot name="analysis" />
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------ 3D throw */}
-      <section data-section="3d-throw" className="relative overflow-hidden border-t border-line">
-        <div className="pointer-events-none absolute right-0 top-1/3 h-96 w-96 rounded-full bg-violet-500/10 blur-3xl" />
-        <div className="wrap relative grid items-center gap-14 py-24 sm:py-32 lg:grid-cols-2">
-          <div className="order-2 mx-auto flex w-full max-w-[460px] items-end gap-4 lg:order-1">
-            <Shot name="3d-throw" className="w-1/2" />
-            <Shot name="compare" className="w-1/2 translate-y-10" />
-          </div>
-          <div className="order-1 lg:order-2">
-            <SectionHead
-              index="03"
-              label="3D Throw"
-              title={<>Spin it. Slow it. <span className="text-gradient">Compare it.</span></>}
-              intro="3D disc golf form analysis from any throw video: it becomes a 3D body you can view from the side, front, behind or straight above, with nothing to mark by hand. Slow the release to quarter speed, put two throws side by side, or place it life-size on the ground in AR."
-            />
-            <Bullets items={["Any angle, including top-down", "Quarter-speed slow motion", "Two throws, synced at release", "Life-size AR on iPhone"]} />
-            <MoreLink href="/features/3d-throw">Explore 3D form analysis</MoreLink>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------ Form analysis */}
-      <section data-section="form-analysis" className="border-t border-line">
-        <div className="wrap grid items-center gap-14 py-24 sm:py-32 lg:grid-cols-2">
-          <div>
-            <SectionHead
-              index="04"
-              label="Form analysis"
-              title={<>Root causes, <span className="text-gradient">not symptoms.</span></>}
-              intro="A written breakdown of what's working, the one issue holding you back, why it happens, the fix and a drill. It covers backhand, forehand and putts, and DGFA Coach answers your follow-up questions."
-            />
-            <Bullets items={["What's working, so you keep it", "The main issue, explained", "A drill for the fix", "Ask DGFA Coach anything"]} />
-            <MoreLink href="/features/form-analysis">See a form analysis</MoreLink>
-          </div>
-          <div className="mx-auto w-full max-w-[340px]">
-            <Shot name="fault-causes" />
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------ caddie */}
-      <section data-section="caddie" className="border-t border-line">
-        <div className="wrap grid items-center gap-14 py-24 sm:py-32 lg:grid-cols-2">
-          <div className="order-2 mx-auto w-full max-w-[340px] lg:order-1">
-            <Shot name="caddie-bag" />
-          </div>
-          <div className="order-1 lg:order-2">
-            <SectionHead
-              index="05"
-              label="DGFA Caddie"
-              title={<>Your bag, <span className="text-gradient">with a caddie.</span></>}
-              intro="Snap a photo of a disc to add it with its flight numbers. Snap the hole and get a disc and a shot, picked only from the discs you actually carry."
-            />
-            <Bullets items={["Add discs from a photo", "Flight numbers at a glance", "Hole-by-hole disc picks", "Picks from your own bag"]} />
-            <MoreLink href="/features/caddie">Meet DGFA Caddie</MoreLink>
-          </div>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------ compare */}
-      <section data-section="compare" className="border-t border-line bg-ink-950/50">
-        <div className="wrap py-24 sm:py-32">
+      <section data-section="technology" className="bg-mist">
+        <div className="wrap py-28 sm:py-40">
           <SectionHead
-            index="06"
-            label="Compare"
-            title={<>The honest <span className="text-gradient">comparison.</span></>}
-            intro="A lesson, a sensor disc and your own camera roll all help. Here is where each one fits."
+            align="center"
+            title={<><span className="block">Built on machine learning.</span> Built for disc golf.</>}
+            intro="Computer vision, 3D body reconstruction and motion analysis, working together on one second of your throw."
           />
-          <CompareTable className="mt-12" />
-          <MoreLink href="/compare">Compare disc golf training apps</MoreLink>
-        </div>
-      </section>
-
-      {/* ------------------------------------------------------------ reviews */}
-      <section data-section="reviews" className="border-t border-line">
-        <div className="wrap py-24 sm:py-32">
-          <SectionHead
-            index="07"
-            label="Reviews"
-            title={<>From the <span className="text-gradient">App Store.</span></>}
-            intro={`Rated ${APP.ratingValue} out of 5 from ${APP.ratingCount} ratings. Verbatim reviews, unedited.`}
-          />
-          <div className="mt-12">
-            <Reviews />
+          <dl className="mt-16 grid gap-10 text-center sm:grid-cols-3">
+            {NUMBERS.map((s) => (
+              <div key={s.v} className="flex flex-col-reverse">
+                <dt className="mt-1 text-[16px] text-mute">{s.v}</dt>
+                <dd className="display text-[52px] sm:text-[60px]">{s.k}</dd>
+              </div>
+            ))}
+          </dl>
+          <div className="mt-6 text-center">
+            <MoreLink href="/technology">How the technology works</MoreLink>
           </div>
         </div>
       </section>
 
-      {/* ------------------------------------------------------------ pricing + faq */}
-      <section data-section="pricing" className="border-t border-line">
-        <div className="wrap grid gap-14 py-24 sm:py-32 lg:grid-cols-[0.9fr_1.1fr]">
-          <div>
-            <SectionHead index="08" label="Pricing" title={<>Less than <span className="text-gradient">one lesson.</span></>} />
-            <div className="mt-10">
-              <Pricing />
-            </div>
-          </div>
+      <section data-section="reviews" className="wrap py-28 sm:py-40">
+        <Reviews />
+      </section>
+
+      <section data-section="pricing" className="wrap">
+        <div className="grid gap-16 border-t border-line py-24 sm:py-32 lg:grid-cols-[0.9fr_1.1fr] lg:gap-24">
+          <Pricing />
           <div id="faq">
-            <SectionHead index="09" label="FAQ" title="Questions" />
-            <div className="mt-10">
-              <FaqList faqs={FAQS} />
-            </div>
+            <FaqList faqs={FAQS} />
+            <MoreLink href="/compare">Compare your options</MoreLink>
           </div>
         </div>
       </section>
 
       <LatestGuides />
-
-      <FinalCta />
+      <FinalCta title="Your next throw is one video away." />
     </>
   );
 }

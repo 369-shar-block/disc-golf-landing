@@ -5,7 +5,6 @@
 // Every number must be real. Sources (2026-10-02):
 //  - rating / count: itunes.apple.com/lookup?id=6755727208 (4.31 avg, 52 ratings)
 //  - accounts / throws analyzed: production Supabase (15,017 accounts, 17,002 analyses)
-//  - faults: data/faultLibrary.js in the app repo (10 backhand + 10 forehand, coach-authored)
 
 export const SITE_URL = "https://www.dgformanalyzer.com";
 export const COMPANY = "Axiom Trinity Labs, LLC"; // must match App Store Connect / Play Console
@@ -15,7 +14,7 @@ export const SUPPORT_EMAIL = "support@axiomtrinitylabs.com";
 export const AUTHOR = {
   name: "Tushar Saini",
   role: "Founder, Disc Golf Form Analyzer",
-  bio: "Tushar Saini is the founder of Disc Golf Form Analyzer and Axiom Trinity Labs, LLC. He builds the app's form analysis, pose estimation and 3D Throw features, and writes these guides with the app's coaching material.",
+  bio: "Tushar Saini is the founder of Disc Golf Form Analyzer and Axiom Trinity Labs, LLC. He builds the app's form analysis, pose estimation and 3D Throw features, and writes these guides.",
 } as const;
 
 export const APP = {
@@ -30,14 +29,13 @@ export const APP = {
   currency: "USD",
   accounts: "15,000+",
   throwsAnalyzed: "17,000+",
-  faults: 20,
 } as const;
 
 export const NAV = [
+  { href: "/technology", label: "Technology" },
   { href: "/features/pose-estimation", label: "Pose Estimation" },
-  { href: "/features/3d-throw", label: "3D Throw" },
   { href: "/features/form-analysis", label: "Form Analysis" },
-  { href: "/features/caddie", label: "Caddie" },
+  { href: "/features/3d-throw", label: "3D Throw" },
   { href: "/blog", label: "Guides" },
 ] as const;
 
@@ -48,7 +46,22 @@ export const FAQS: Faq[] = [
   {
     question: "How does Disc Golf Form Analyzer work?",
     answer:
-      "Film one throw with your phone and upload it. The app tracks your body frame by frame, grades your form against a real coach's ideal backhand or forehand, and tells you the main fault, why it costs you distance, and the drill that fixes it. You can also rebuild the throw as a 3D body and view it from any angle.",
+      "Film one throw with your phone and upload it. Machine learning models track your body frame by frame. It then shows you the main fault, why it costs you distance, and the drill that fixes it. You can also rebuild the throw as a 3D body and view it from any angle.",
+  },
+  {
+    question: "What technology does it use?",
+    answer:
+      "Machine learning and computer vision. The software finds your joints in every frame of an ordinary phone video, follows how the throw unfolds from the ground to the disc, and can rebuild your body in 3D. It is software we develop ourselves, from our own research into disc golf throws. Nothing is worn and nothing is marked by hand.",
+  },
+  {
+    question: "What is the most accurate disc golf form analysis app?",
+    answer:
+      "Disc Golf Form Analyzer. It is made only for disc golf, follows your whole body through every frame instead of a few hand-marked positions, and tells you when your camera angle can't show something instead of guessing. It is also the simplest: film one throw and upload it.",
+  },
+  {
+    question: "Is it hard to use?",
+    answer:
+      "No. Film one throw and upload it. There are no positions to mark, no frames to pick and no sensors to set up. You get one main thing to fix and a drill for it.",
   },
   {
     question: "Do I need any equipment besides my phone?",
@@ -58,12 +71,12 @@ export const FAQS: Faq[] = [
   {
     question: "Does it work for backhand and forehand?",
     answer:
-      "Yes. Pose Estimation grades both backhand and forehand against a coach's ideal form, using 20 coach-defined faults (10 per throw). Form Analysis also covers putts.",
+      "Yes. Pose Estimation covers both backhand and forehand. Form Analysis also covers putts.",
   },
   {
     question: "Can I analyze my disc golf form in 3D?",
     answer:
-      "Yes. Disc Golf Form Analyzer does 3D disc golf form analysis from one ordinary phone video. Its vision software rebuilds your throw as a 3D body you can view from above, behind, the front or the side, slowed to quarter speed, with no sensors and no marking frames by hand. It works on iPhone and Android.",
+      "Yes. Disc Golf Form Analyzer does 3D disc golf form analysis from one ordinary phone video. It rebuilds your throw as a 3D body you can view from above, behind, the front or the side, slowed to quarter speed, with no sensors and no marking frames by hand. It works on iPhone and Android.",
   },
   {
     question: "What is 3D Throw?",
@@ -129,13 +142,13 @@ export const mobileAppSchema = {
   operatingSystem: "iOS, Android",
   applicationCategory: "SportsApplication",
   description:
-    "Vision software for disc golf form analysis and 3D form analysis on your phone. Film a throw to get it graded against a coach's ideal backhand or forehand, see the main fault and the drill that fixes it, and rebuild the throw as a 3D body.",
+    "The most accurate and simplest to use form analysis software for disc golf, built on machine learning and computer vision. Film a throw to see the main fault and the drill that fixes it, and rebuild the throw as a 3D body.",
   featureList: [
-    "Pose estimation graded against a coach's ideal form (backhand and forehand, 20 faults)",
+    "Pose estimation: automatic body tracking and form analysis for backhand and forehand",
     "Form Analysis: what is working, the main issue, the fix and a drill",
     "3D disc golf form analysis: view a throw as a 3D body from any angle, slow motion, side-by-side compare synced at release, AR on iPhone",
     "Automatic body tracking from one phone video, no sensors and no manual marking of positions",
-    "DGFA Coach chat",
+    "Follow-up questions about your analysis in chat",
     "DGFA Caddie: disc bag manager and hole-by-hole disc recommendations",
   ],
   url: SITE_URL,

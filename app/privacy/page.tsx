@@ -7,7 +7,7 @@ export default function PrivacyPolicy() {
     <div className="min-h-screen text-text-primary">
       {/* Content */}
       <div className="max-w-4xl mx-auto px-6 py-12">
-        <h1 className="font-display text-5xl md:text-6xl font-bold uppercase tracking-tight text-white mb-4">
+        <h1 className="display text-[44px] sm:text-[64px] mb-4">
           Privacy Policy
         </h1>
         <p className="text-text-secondary mb-8">
@@ -88,7 +88,7 @@ export default function PrivacyPolicy() {
             <ul className="list-disc list-inside ml-4 mt-2 space-y-2">
               <li><strong className="text-text-primary">Purpose:</strong> Secure user authentication and data storage</li>
               <li><strong className="text-text-primary">Data Shared:</strong> Email, name, analysis history</li>
-              <li><strong className="text-text-primary">Privacy Policy:</strong> <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#667eea] hover:underline">supabase.com/privacy</a></li>
+              <li><strong className="text-text-primary">Privacy Policy:</strong> <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer" className="link">supabase.com/privacy</a></li>
             </ul>
 
             <h3 className="text-xl font-semibold text-text-primary mt-6 mb-3">2. Custom Disc Golf AI (Video Analysis)</h3>
@@ -102,21 +102,21 @@ export default function PrivacyPolicy() {
             <ul className="list-disc list-inside ml-4 mt-2 space-y-2">
               <li><strong className="text-text-primary">Purpose:</strong> Manage in-app purchases and subscriptions</li>
               <li><strong className="text-text-primary">Data Shared:</strong> User ID, subscription status, purchase receipts</li>
-              <li><strong className="text-text-primary">Privacy Policy:</strong> <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#667eea] hover:underline">revenuecat.com/privacy</a></li>
+              <li><strong className="text-text-primary">Privacy Policy:</strong> <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener noreferrer" className="link">revenuecat.com/privacy</a></li>
             </ul>
 
             <h3 className="text-xl font-semibold text-text-primary mt-6 mb-3">4. Apple App Store / Google Play</h3>
             <ul className="list-disc list-inside ml-4 mt-2 space-y-2">
               <li><strong className="text-text-primary">Purpose:</strong> App distribution and payment processing</li>
               <li><strong className="text-text-primary">Data Shared:</strong> Purchase information, subscription status</li>
-              <li><strong className="text-text-primary">Privacy Policy:</strong> <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer" className="text-[#667eea] hover:underline">Apple</a> / <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#667eea] hover:underline">Google</a></li>
+              <li><strong className="text-text-primary">Privacy Policy:</strong> <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer" className="link">Apple</a> / <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="link">Google</a></li>
             </ul>
 
             <h3 className="text-xl font-semibold text-text-primary mt-6 mb-3">5. Amplitude (Product Analytics)</h3>
             <ul className="list-disc list-inside ml-4 mt-2 space-y-2">
               <li><strong className="text-text-primary">Purpose:</strong> Understand how users interact with the app to improve the experience</li>
               <li><strong className="text-text-primary">Data Shared:</strong> Anonymous device ID, user ID (after signup), in-app events (e.g., feature usage, screen views), device type, OS version</li>
-              <li><strong className="text-text-primary">Privacy Policy:</strong> <a href="https://amplitude.com/privacy" target="_blank" rel="noopener noreferrer" className="text-[#667eea] hover:underline">amplitude.com/privacy</a></li>
+              <li><strong className="text-text-primary">Privacy Policy:</strong> <a href="https://amplitude.com/privacy" target="_blank" rel="noopener noreferrer" className="link">amplitude.com/privacy</a></li>
             </ul>
 
             <h3 className="text-xl font-semibold text-text-primary mt-6 mb-3">6. AppsFlyer (Mobile Attribution)</h3>
@@ -124,7 +124,7 @@ export default function PrivacyPolicy() {
               <li><strong className="text-text-primary">Purpose:</strong> Understand which marketing channels drive app installs</li>
               <li><strong className="text-text-primary">Data Shared:</strong> Device identifier (IDFA with your permission on iOS), install source, in-app conversion events (e.g., signup, trial start)</li>
               <li><strong className="text-text-primary">Note:</strong> On iOS, we request your permission via App Tracking Transparency (ATT) before collecting your advertising identifier. You may decline without affecting app functionality.</li>
-              <li><strong className="text-text-primary">Privacy Policy:</strong> <a href="https://www.appsflyer.com/privacy-policy/" target="_blank" rel="noopener noreferrer" className="text-[#667eea] hover:underline">appsflyer.com/privacy-policy</a></li>
+              <li><strong className="text-text-primary">Privacy Policy:</strong> <a href="https://www.appsflyer.com/privacy-policy/" target="_blank" rel="noopener noreferrer" className="link">appsflyer.com/privacy-policy</a></li>
             </ul>
           </section>
 
@@ -167,7 +167,7 @@ export default function PrivacyPolicy() {
               <li><strong className="text-text-primary">Opt-Out:</strong> Unsubscribe from marketing communications (we don't send marketing emails currently)</li>
             </ul>
             <p className="mt-4">
-              To exercise any of these rights, contact us at <a href="mailto:privacy@discgolfformanalyzer.com" className="text-[#667eea] hover:underline">privacy@discgolfformanalyzer.com</a>
+              To exercise any of these rights, contact us at <a href="mailto:privacy@discgolfformanalyzer.com" className="link">privacy@discgolfformanalyzer.com</a>
             </p>
           </section>
 
@@ -264,8 +264,8 @@ export default function PrivacyPolicy() {
               If you have questions about this Privacy Policy or our data practices, please contact us:
             </p>
             <div className="mt-4 bg-surface/50 border border-glass-border rounded-xl p-6">
-              <p><strong className="text-text-primary">Email:</strong> <a href="mailto:privacy@discgolfformanalyzer.com" className="text-[#667eea] hover:underline">privacy@discgolfformanalyzer.com</a></p>
-              <p className="mt-2"><strong className="text-text-primary">Support:</strong> <a href="mailto:support@axiomtrinitylabs.com" className="text-[#667eea] hover:underline">support@axiomtrinitylabs.com</a></p>
+              <p><strong className="text-text-primary">Email:</strong> <a href="mailto:privacy@discgolfformanalyzer.com" className="link">privacy@discgolfformanalyzer.com</a></p>
+              <p className="mt-2"><strong className="text-text-primary">Support:</strong> <a href="mailto:support@axiomtrinitylabs.com" className="link">support@axiomtrinitylabs.com</a></p>
               <p className="mt-2"><strong className="text-text-primary">Response Time:</strong> We aim to respond within 48 hours</p>
             </div>
           </section>
@@ -273,7 +273,7 @@ export default function PrivacyPolicy() {
           {/* Summary */}
           <section className="border-t border-glass-border pt-8">
             <h2 className="text-2xl font-bold text-text-primary mb-4">Privacy Policy Summary</h2>
-            <div className="bg-gradient-to-br from-[#667eea]/10 to-[#764ba2]/10 border border-[#667eea]/30 rounded-xl p-6">
+            <div className="bg-surface rounded-xl p-6">
               <p className="font-semibold text-text-primary mb-3">In Plain English:</p>
               <ul className="space-y-2">
                 <li>✅ We collect only what's necessary to provide our service</li>
@@ -293,7 +293,7 @@ export default function PrivacyPolicy() {
         <div className="mt-12 text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#667eea] to-[#764ba2] rounded-full text-white font-semibold hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-ink rounded-full text-white font-semibold hover:opacity-90 transition-opacity"
           >
             ← Back to Home
           </Link>

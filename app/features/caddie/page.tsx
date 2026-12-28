@@ -29,15 +29,14 @@ const FAQS = [
 export default function Page() {
   return (
     <FeaturePage
-      slug="caddie"
+      path="/features/caddie"
       label="DGFA Caddie"
-      shot="caddie-bag"
-      title={<>Your bag, <span className="text-gradient">with a caddie.</span></>}
+      title="Your bag, with a caddie."
       intro="Keep your whole bag in one place with flight numbers at a glance, then snap any hole and get a disc and a shot picked only from the discs you actually carry."
       faqs={FAQS}
       ctaTitle="Put your bag to work."
     >
-      <Band index="01" label="Bag manager" title={<>Every disc, <span className="text-gradient">one place.</span></>}>
+      <Band title="Every disc, one place.">
         <Points
           items={[
             { t: "Add from a photo", d: "The app reads brand, mold and flight numbers from a picture of the disc." },
@@ -45,7 +44,7 @@ export default function Page() {
           ]}
         />
       </Band>
-      <Band index="02" label="Hole advisor" title={<>Snap the hole. <span className="text-gradient">Get the shot.</span></>}>
+      <Band title="Snap the hole. Get the shot.">
         <p>
           Photograph the hole from the tee and the caddie reads the obstacles, ceiling, dogleg and elevation, then fills in the conditions for
           you to confirm. Add distance, wind and the shape you want, and get a primary disc and shot plus an alternative.

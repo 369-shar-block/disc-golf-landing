@@ -7,7 +7,7 @@ export default function TermsOfService() {
     <div className="min-h-screen text-text-primary">
       {/* Content */}
       <div className="max-w-4xl mx-auto px-6 py-12">
-        <h1 className="font-display text-5xl md:text-6xl font-bold uppercase tracking-tight text-white mb-4">
+        <h1 className="display text-[44px] sm:text-[64px] mb-4">
           Terms of Use (EULA)
         </h1>
         <p className="text-text-secondary mb-8">
@@ -104,8 +104,8 @@ export default function TermsOfService() {
               All payments are processed through the Apple App Store or Google Play Store. Refund requests must be made directly to Apple or Google according to their respective policies:
             </p>
             <ul className="list-disc list-inside ml-4 mt-2 space-y-2">
-              <li><a href="https://support.apple.com/en-us/HT204084" target="_blank" rel="noopener noreferrer" className="text-[#667eea] hover:underline">Apple Refund Policy</a></li>
-              <li><a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer" className="text-[#667eea] hover:underline">Google Play Refund Policy</a></li>
+              <li><a href="https://support.apple.com/en-us/HT204084" target="_blank" rel="noopener noreferrer" className="link">Apple Refund Policy</a></li>
+              <li><a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer" className="link">Google Play Refund Policy</a></li>
             </ul>
             <p className="mt-4">
               We do not have the ability to issue refunds directly. Please contact the app store where you made your purchase.
@@ -208,7 +208,7 @@ export default function TermsOfService() {
           <section>
             <h2 className="text-2xl font-bold text-text-primary mb-4">8. Privacy & Data Protection</h2>
             <p>
-              Your use of the Service is also governed by our <Link href="/privacy" className="text-[#667eea] hover:underline">Privacy Policy</Link>, which explains how we collect, use, and protect your information.
+              Your use of the Service is also governed by our <Link href="/privacy" className="link">Privacy Policy</Link>, which explains how we collect, use, and protect your information.
             </p>
             <p className="mt-4">
               Key points:
@@ -316,7 +316,7 @@ export default function TermsOfService() {
 
             <h3 className="text-xl font-semibold text-text-primary mt-6 mb-3">12.1 Informal Resolution</h3>
             <p>
-              Before filing a claim, please contact us at <a href="mailto:support@axiomtrinitylabs.com" className="text-[#667eea] hover:underline">support@axiomtrinitylabs.com</a> to attempt informal resolution.
+              Before filing a claim, please contact us at <a href="mailto:support@axiomtrinitylabs.com" className="link">support@axiomtrinitylabs.com</a> to attempt informal resolution.
             </p>
 
             <h3 className="text-xl font-semibold text-text-primary mt-6 mb-3">12.2 Governing Law</h3>
@@ -388,15 +388,15 @@ export default function TermsOfService() {
               For questions about these Terms, contact us:
             </p>
             <div className="mt-4 bg-surface/50 border border-glass-border rounded-xl p-6">
-              <p><strong className="text-text-primary">Email:</strong> <a href="mailto:legal@discgolfformanalyzer.com" className="text-[#667eea] hover:underline">legal@discgolfformanalyzer.com</a></p>
-              <p className="mt-2"><strong className="text-text-primary">Support:</strong> <a href="mailto:support@axiomtrinitylabs.com" className="text-[#667eea] hover:underline">support@axiomtrinitylabs.com</a></p>
+              <p><strong className="text-text-primary">Email:</strong> <a href="mailto:legal@discgolfformanalyzer.com" className="link">legal@discgolfformanalyzer.com</a></p>
+              <p className="mt-2"><strong className="text-text-primary">Support:</strong> <a href="mailto:support@axiomtrinitylabs.com" className="link">support@axiomtrinitylabs.com</a></p>
             </div>
           </section>
 
           {/* Summary */}
           <section className="border-t border-glass-border pt-8">
             <h2 className="text-2xl font-bold text-text-primary mb-4">Terms of Use Summary</h2>
-            <div className="bg-gradient-to-br from-[#667eea]/10 to-[#764ba2]/10 border border-[#667eea]/30 rounded-xl p-6">
+            <div className="bg-surface rounded-xl p-6">
               <p className="font-semibold text-text-primary mb-3">In Plain English:</p>
               <ul className="space-y-2">
                 <li>✅ Use the Service respectfully and legally</li>
@@ -416,7 +416,7 @@ export default function TermsOfService() {
         <div className="mt-12 text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-[#667eea] to-[#764ba2] rounded-full text-white font-semibold hover:opacity-90 transition-opacity"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-ink rounded-full text-white font-semibold hover:opacity-90 transition-opacity"
           >
             ← Back to Home
           </Link>

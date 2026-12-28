@@ -1,0 +1,81 @@
+---
+title: "Automatic Motion Tracking or Marking Frames by Hand?"
+description: "Two ways to analyze a disc golf throw on video: mark key positions yourself, or let software track your body in every frame. What each one gets right."
+date: "2026-12-28"
+author: "Tushar Saini"
+category: "Technology"
+faqs:
+  - question: "Do I have to mark positions by hand to analyze my disc golf form?"
+    answer: "Not with automatic tracking. Software such as Disc Golf Form Analyzer finds your joints in every frame on its own. Some other tools ask you to pick key frames or place points yourself, which takes longer and depends on where you click."
+  - question: "Is manual marking more accurate than automatic tracking?"
+    answer: "It can be, for one clear frame marked by a careful person who knows anatomy. Across a whole throw, automatic tracking covers every frame and treats each one the same way, while hand-marking usually covers a handful of positions and varies between people and days."
+  - question: "What is markerless motion capture?"
+    answer: "Following a body on video without reflective markers or a suit. Machine learning models find the joints in the picture itself. It is less precise than a lab with markers and many cameras, but it needs only a normal camera."
+---
+
+<Answer>
+
+Marking frames by hand gives you control over a few still positions. Automatic tracking gives you the whole motion, with no work, measured the same way each time. For one clear freeze-frame, a careful person can match the software. For timing and sequence, which is where most disc golf faults live, you need every frame, and nobody marks every frame.
+
+</Answer>
+
+There are two ways to turn a video of your throw into something you can study. In the first, you scrub through the clip, stop at the reach-back, and place points on your own shoulder, elbow and hip. Then you do it again for the next position. In the second, software finds the joints itself.
+
+We make a tool of the second kind, so read this with that in mind. Both have a place.
+
+## What marking by hand is good at
+
+**It makes you look.** Someone who has placed twelve points on their own reach-back has stared at that reach-back for a while. That alone teaches something.
+
+**It handles strange pictures.** A person can find a hip under a rain jacket, at dusk, from an odd angle. Software may refuse, and it should.
+
+**You know what was measured.** You put the point there. No mystery.
+
+## Where it breaks down
+
+### You only get the frames you chose
+
+A throw at 60 frames per second is dozens of frames long. Mark seven positions and you have seven stills. The space between them is where the hips start, where the front leg begins to give, where the elbow drops. A fault of **timing** has no single frame. It is a relationship between two things over time.
+
+### The frame you choose changes the answer
+
+Stop three frames early and your brace looks soft. Stop three frames late and it looks firm. Picking "the plant" by eye is itself a judgement, and you make it differently on a tired Tuesday.
+
+### Points drift from person to person
+
+Where exactly is a hip in a side view, under loose shorts? Two careful people will not click the same pixel. For comparing this month's throw with last month's, that matters more than people expect, because a change in where you clicked looks just like a change in your form.
+
+### It is slow, so you stop doing it
+
+This is the real one. Form work needs many throws, because one throw can be a fluke. If each takes ten minutes of clicking, you will do it twice.
+
+## What automatic tracking is good at
+
+| | Marking by hand | Automatic tracking |
+|---|---|---|
+| Frames covered | The ones you pick | All of them |
+| Your time | Minutes per throw | None |
+| Same rule every time | Depends on you | Yes |
+| Timing and sequence | Hard to see | Its main strength |
+| Odd clothing, bad light | A person copes better | Can fail |
+| Teaches you to look | Yes | Only if you do |
+
+The research name for this is markerless motion capture. It is not lab-grade. One study that compared three popular open tools with a marker-based lab found joint positions "not yet consistently comparable," with hip and knee differences of roughly 30 to 50 mm ([Needham et al. 2021](https://pmc.ncbi.nlm.nih.gov/articles/PMC8526586/)). An inch or two at the hip will not hide a brace that collapses. It will hide a difference of a few degrees, so do not chase those.
+
+## Three questions for any tool
+
+1. **How many frames does it look at?** Seven is a slideshow. A throw is a movement.
+2. **Who decides where the key moments are?** If it is you, expect different results on different days.
+3. **What does it do when it isn't sure?** The right answer is that it tells you.
+
+## What I would do
+
+Let software do the tracking, then do the looking yourself. When a fault comes back, open the video at that moment and find it with your own eyes. You keep the part of hand-marking that teaches, and skip the part that made you quit.
+
+<AppCallout feature="pose-estimation" title="Nothing to mark">
+
+Upload the clip. Your body is found in every frame, and you see where the throw breaks down.
+
+</AppCallout>
+
+Next: [why the camera angle changes the answer](/blog/why-camera-angle-changes-form-analysis), whichever method you use.

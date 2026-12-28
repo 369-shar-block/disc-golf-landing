@@ -1,0 +1,77 @@
+---
+title: "How One Phone Camera Sees Your Throw in 3D"
+description: "A phone video is flat, so how can software rebuild a disc golf throw in 3D? The clues in a single picture, where they run out, and how to film for a better result."
+date: "2026-12-28"
+author: "Tushar Saini"
+category: "Technology"
+faqs:
+  - question: "Can you get 3D from a single phone video?"
+    answer: "Yes, as an estimate. A model that has learned how human bodies are built and how they look in pictures can work out the most likely 3D pose behind a flat image. It is reliable for the shape of a movement and less exact for distances toward or away from the camera."
+  - question: "Does my phone need LiDAR for 3D form analysis?"
+    answer: "No. 3D Throw in Disc Golf Form Analyzer works from ordinary video on iPhone and Android."
+  - question: "Which direction is least accurate in 3D from one camera?"
+    answer: "The direction the camera is pointing. If you film from the side, movement along the target line is seen directly, while movement toward or away from the phone is estimated."
+---
+
+<Answer>
+
+A single picture contains more depth than it seems: limbs look shorter when they point at you, near things cover far things, and human bodies come in predictable proportions. A machine learning model that has learned those patterns can estimate the 3D pose behind each flat frame, and the frames together become a 3D throw. It is an estimate, strongest across the picture and weakest along the line of the lens.
+
+</Answer>
+
+Close one eye and pick up your disc. You will manage. You lost the depth that comes from two eyes, and your brain filled it in from everything else it knows. Software that builds a 3D throw from one phone does something similar, and it helps to know how, because the method explains exactly where it can go wrong.
+
+## The clues in a flat picture
+
+**Foreshortening.** Your forearm has one length. If it looks half that length in the picture, it must be pointing partly toward or away from the camera. The shorter it looks, the more it is turned.
+
+**Overlap.** If your arm covers your chest, it is in front of your chest.
+
+**Proportion.** Human bodies vary, but within limits. Knowing one part gives you a decent guess at the rest.
+
+**What bodies can do.** Knees bend one way. Shoulders have a range. Of all the 3D poses that would produce the same flat picture, most are impossible for a person.
+
+**Time.** A body does not teleport. The pose in this frame has to be reachable from the one before it.
+
+No single clue settles it. Together they usually leave one sensible answer.
+
+## Where the clues run out
+
+There is one classic trap. An arm angled 30 degrees toward the camera and an arm angled 30 degrees away can produce nearly the same flat picture. A 2025 review of the field names "depth ambiguity and occlusion" as the key challenges for one camera ([Guo et al. 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12031093/)). Occlusion means a hidden joint: your throwing arm behind your own torso, for example.
+
+More cameras solve most of this. A research system using two or more phones reached a mean error of 4.5 degrees in joint angles against a motion lab ([Uhlrich et al. 2023](https://journals.plos.org/ploscompbiol/article?id=10.1371%2Fjournal.pcbi.1011462)). But most of us are alone in a field with one phone and a bag to lean it on.
+
+## What to trust
+
+| In a 3D throw from one phone | How much to trust it |
+|---|---|
+| The overall shape of the movement | High |
+| What moved first | High |
+| Joint angles seen across the camera's view | Good |
+| The path of the hand from above | Good as a first look |
+| Exact distances in inches | Low |
+| The wrist at the instant of release | Low, it is usually blurred |
+
+So "my shoulders opened before my foot landed" is a fair thing to read from it. "My reach-back is 31 inches" is not.
+
+## Why bother, then?
+
+Because the best view of a disc golf throw is one nobody films. From straight above, a clean pull is close to a straight line and a rounding pull is an arc. You would need a drone over the tee pad, holding still. Or you need an estimate good enough to show the shape of the line, and that is what this is.
+
+It also means you film once. If you filmed from the side and later wonder about your hips from behind, you turn the throw instead of driving back to the field.
+
+## Give it better clues
+
+- **Fill the frame with the whole body.** Head to feet, start to finish.
+- **Keep the phone still.** Panning mixes your movement with the camera's.
+- **Fitted clothes beat loose ones.** The software can only judge the outline it sees.
+- **Use good light.** It shortens the blur at release more than any setting.
+- **Point the lens at what matters most.** Whatever you care about should move across the picture, not toward it.
+
+<AppCallout feature="3d-throw" title="Look at your throw from above">
+
+One phone video becomes a 3D body. Turn it, slow it down, and set two throws side by side at release.
+
+</AppCallout>
+
+To put it to work, read [how to read your throw in 3D](/blog/how-to-read-your-disc-golf-throw-in-3d), which goes view by view.

@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
   return [
     page("", 1, "weekly"),
+    page("/technology", 0.9),
     page("/features/pose-estimation", 0.9),
     page("/features/3d-throw", 0.9),
     page("/features/form-analysis", 0.8),

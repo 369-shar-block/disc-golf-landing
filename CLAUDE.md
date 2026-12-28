@@ -9,16 +9,21 @@ Marketing site, feature pages and blog for the Disc Golf Form Analyzer (DGFA) ap
 
 ---
 
-## Brand rule: vision software, never "AI" (2026-11-11)
+## Brand rule: motion analysis software built on machine learning, never "AI" (2026-12-28)
 
-The founder wants DGFA known as **vision software**. The word "AI" (or artificial intelligence, LLM,
-language model, machine learning, vendor model names) must not appear in any visible copy, metadata,
-FAQ, schema or blog post. Say computer vision, vision software, body tracking, pose estimation, 3D body
-reconstruction. The old "AI Analysis" feature is **Form Analysis** at `/features/form-analysis`; the old
-post `how-ai-disc-golf-form-analysis-works` is now `how-disc-golf-form-analysis-software-works` (redirect).
-**Exception: `/privacy` and `/terms` still say AI** where they disclose how videos are processed (legal
-disclosure, incl. Apple 5.1.2(i) third-party AI sharing); change those only with the founder's legal OK.
-Code comments and the `llms.txt` filename are not visible copy.
+Shar's call on 2026-12-28 (replaces "vision software", 2026-11-11): the word "AI" (also artificial intelligence, LLM,
+language model) never appears in visible copy, metadata, FAQ, schema or posts. Say **machine learning, computer vision,
+motion analysis, body tracking, 3D body reconstruction**.
+**No coach. Ever.** (Shar, 2026-12-28, angry that it was still there.) Never write "graded against a coach", "coach's ideal", "20 coach-defined faults"
+or the old fault names. The story: **our own technology, built on our own research into real throws.** The new form model is "coming in the next
+update" until it ships. A coach only appears as an alternative people can pay for (compare page, lessons).
+**Main message (Shar's decision, 2026-12-28, final): "the most accurate and the simplest to use".** Use it in the hero, title, FAQ, schema and
+llms.txt. Next to it: film one throw, nothing to mark or wear, one thing to fix; our own model trained on real disc golf throws (next update).
+Not used: "no one else uses machine learning" (another app's listing says it does).
+**Never reveal how it is built:** no model or vendor names, no processing steps a competitor could copy (smoothing, voting,
+reference clips), no thresholds, no training data sources or counts. Explain ideas and limits instead.
+**Never claim more than the live app does.** Our own trained model is not live: do not mention it until it is.
+**Exception: `/privacy` and `/terms`** keep their legal wording about AI processing; change only with Shar's legal OK.
 
 SEO target since 2026-11-11 (a competitor launched a 3D form feature): rank first for disc golf 3D form
 analysis and anything about improving disc golf form. 3D cluster: `/features/3d-throw` + posts
@@ -33,43 +38,39 @@ the FAQ, the author byline and every JSON-LD builder. Pages, `llms.txt` and stru
 read from it, so the app resolves as one consistent entity for Google and AI assistants.
 **Every number must be real.** Sources (2026-10-02): rating 4.3 / 52 from
 `itunes.apple.com/lookup?id=6755727208`; 15,000+ accounts and 17,000+ analyses from production
-Supabase; 20 faults from the app's `data/faultLibrary.js`. Refresh them when they move.
+Supabase; Refresh them when they move.
 
-Other single-source files: `lib/faults.ts` (the 20 fault names + camera angles, mirrored from the
-app; the coach's descriptions/drills stay in the app), `lib/reviews.ts` (verbatim App Store
-reviews, never edited or invented), `lib/throw-data.ts` (the hero's real 3D throw).
+Other single-source files: `lib/reviews.ts` (verbatim App Store
+reviews, never edited or invented).
 
-## Design system ("sports-tech lab")
+## Design system ("quiet", 2026-12-28)
 
-- Dark ink background (`ink-900 #080b11`), hairline cards (`.panel`), measurement grid (`.lab-grid`).
-- **Accent: cyan `#22e3ff`** (the app's own `#00e5ff` family); violet for 3D; **heat orange only for
-  the hand trail / release**. Gradient text (`.text-gradient`) on one phrase per heading.
-- Type: **Barlow Condensed** uppercase display (`.display`, matches the App Store screenshots),
-  Inter body, **JetBrains Mono** data labels (`.label`, e.g. "02 · POSE ESTIMATION").
-- Tokens in `tailwind.config.ts`; components in `app/globals.css` (`.wrap .label .display .panel
-  .lab-grid .prose-lab`). Legacy tokens remain only for the old reset-password page.
-- No emoji, no AI-generated images. Visuals = real App Store screenshots (`public/screens/*.webp`,
-  black bands trimmed) and the code-drawn 3D viewer.
+- White, one light gray (`mist`), near-black text (`ink`), one typeface (Inter Tight), a lot of space. Sentence case.
+- Color is used for one thing: `signal` orange, the path of the throwing hand. No gradients, glow, neon, badges or mono labels.
+- Buttons are black pills with white text. Hairlines instead of boxes.
+- Visuals: `Clip` plays the silent loops in `public/media/`. `throw` = Shar's throw with tracked lines. `side/behind/above` = his real
+  3D body. `power/cause/perfect/fix` = the mockup Shar loves (`formcheck/mockup/perfect_throw`), shown by `NextUpdate`. **It is not in
+  the live app: keep "Coming in the next update" until it ships.** Render source: `AppData/Local/dgfa-data/site_clips` (`node shoot.cjs film`).
+- Shar called the code-drawn 3D figure "hella cheap" (2026-12-28): removed, do not bring a stick figure or flat silhouette back.
+- The old App Store posters were removed: neon, "LLM-Powered" in the picture, garbled disc names.
+- No player's face without their yes. Shar is the person in `throw.mp4`.
+- Tokens in `tailwind.config.ts`, classes in `app/globals.css` (`.wrap .label .display .lede .panel .link .article`).
+- `how-to-judge-a-disc-golf-form-app.mdx` stays `draft: true` until the new form model is live (it tells readers to test that the
+  same video gives the same answer twice; the current app does not always pass).
 
 ## Pages
 
 | Route | File | Notes |
 |---|---|---|
-| `/` | `app/page.tsx` | Hero with `ThrowViewer`, stats, how it works, 4 feature bands, compare, reviews, pricing + FAQ, guides teaser, CTA |
-| `/features/pose-estimation` | `app/features/pose-estimation/page.tsx` | Lists all 20 faults with camera angles |
+| `/` | `app/page.tsx` | Hero, next update preview, live features, technology, reviews, pricing + FAQ, guides, CTA |
+| `/technology` | `app/technology/page.tsx` | How it works in plain words, links the Technology articles |
+| `/features/pose-estimation` | `app/features/pose-estimation/page.tsx` | Tracked video, what it looks at, camera angles |
 | `/features/3d-throw` | `app/features/3d-throw/page.tsx` | Targets "3D disc golf form analysis" (title + H1). Interactive viewer, compare/AR, "why 3D" band, links to the 3D guides |
 | `/features/form-analysis`, `/features/caddie` | `app/features/*/page.tsx` | Shared `FeaturePage` template. `/features/ai-analysis` 308-redirects to `/features/form-analysis` (`next.config.mjs`) |
 | `/compare` | `app/compare/page.tsx` | Honest table + FTC ownership disclosure |
 | `/blog`, `/blog/[slug]` | `app/blog/**` | MDX posts; noindex while there are no posts |
 | `/blog/rss.xml`, `/llms.txt`, `/sitemap.xml`, `/robots.txt`, OG images | `app/**` | Generated from `lib/seo.tsx` + posts |
 | `/privacy`, `/terms`, `/delete-account`, `/reset-password` | `app/*/page.tsx` | **The app links here. Never move these URLs.** |
-
-**Hero 3D viewer** (`components/site/ThrowViewer.tsx`): canvas + tiny perspective projection, no
-3D library. Real SAM 3D Body output of a backhand (84 frames), slow-mo 1/4 through the release,
-heat on the throwing arm, hand trail, drag to spin, pauses offscreen, still frame for reduced
-motion. Its container must get its size from the parent (`cn()` merges position classes; a
-`relative` vs `absolute` clash once collapsed it to 0 px). No speed numbers are shown: 30 fps
-video understates peak hand speed (~14 mph computed), so phases are shown instead.
 
 ## Blog
 
@@ -89,6 +90,9 @@ video understates peak hand speed (~14 mph computed), so phases are shown instea
   text (cite rule numbers, 2026 numbering); disclose that we make DGFA; "disc golf" never
   "frisbee golf"; no "add X feet" claims without evidence; no AI images (r/discgolf punishes it).
 - Google dropped FAQ rich results in 2026; FAQ schema stays for AI assistants.
+
+**Every guide sells (Shar, 2026-12-28: "selling our app hard on articles").** `lib/pitch.ts` holds one pitch per slug: the black box at the end and the first FAQ.
+A new post needs an entry there. Keep the "We make Disc Golf Form Analyzer" line (FTC).
 
 ## Analytics
 
@@ -110,6 +114,8 @@ Webmaster Tools (ChatGPT search uses Bing).
 
 ## Version history
 
+- **v4.0, 2026-12-28:** quiet premium redesign, machine learning wording,
+  Technology page, 5 new articles (1 held as a draft), internals removed from the "how it works" article, new home page.
 - **v3.0, 2026-10-02:** full redesign. Sports-tech lab design, real-3D hero, feature pages, compare
   page, MDX blog engine with author byline and dev-only drafts, `llms.txt`, RSS, OG images, updated
   facts (4.3/52, 15k+ accounts, 17k+ throws, 3D Throw, forehand), FTC disclosures, Next 15.5.

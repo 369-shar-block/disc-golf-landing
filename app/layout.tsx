@@ -1,29 +1,27 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Barlow_Condensed, Inter, JetBrains_Mono } from "next/font/google";
+import { Inter_Tight } from "next/font/google";
 import "./globals.css";
 import { COMPANY, SITE_URL, JsonLd, mobileAppSchema, organizationSchema, websiteSchema } from "@/lib/seo";
 import { Nav } from "@/components/site/Nav";
 import { Footer } from "@/components/site/Footer";
 import { MetaPixelEvents } from "@/components/MetaPixelEvents";
 
-const display = Barlow_Condensed({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-display", display: "swap" });
-const sans = Inter({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap" });
+const sans = Inter_Tight({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
 
 export const viewport: Viewport = {
-  themeColor: "#080b11",
-  colorScheme: "dark",
+  themeColor: "#ffffff",
+  colorScheme: "light",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Disc Golf Form Analyzer: 3D Form Analysis & Vision Coaching | DGFA",
+    default: "Disc Golf Form Analyzer: The Most Accurate Form Analysis App",
     template: "%s | Disc Golf Form Analyzer",
   },
   description:
-    "Film one throw on your phone. Get your disc golf form graded against a real coach, see the fault costing you distance and the drill that fixes it, and rebuild the throw in 3D with vision software. iOS and Android.",
+    "The most accurate disc golf form analysis, and the simplest to use. From one phone video, machine learning tracks your body in every frame, finds the main fault and the drill that fixes it, and rebuilds the throw in 3D. iPhone and Android.",
   applicationName: "Disc Golf Form Analyzer",
   authors: [{ name: COMPANY }],
   creator: COMPANY,
@@ -49,7 +47,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={sans.variable}>
       <head>
         <JsonLd data={[organizationSchema, websiteSchema, mobileAppSchema]} />
         <noscript>
@@ -72,7 +70,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             fbq('track', 'PageView');
           `}
         </Script>
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-ink-900">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-ink focus:px-4 focus:py-2 focus:text-white">
           Skip to content
         </a>
         <Nav />

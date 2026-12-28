@@ -1,89 +1,41 @@
 import Link from "next/link";
-import { APP, COMPANY, NAV, SUPPORT_EMAIL } from "@/lib/seo";
-import { Brand } from "./Brand";
+import { APP, COMPANY, SUPPORT_EMAIL } from "@/lib/seo";
+
+const COLS: { t: string; l: [string, string][] }[] = [
+  { t: "Product", l: [["Pose Estimation", "/features/pose-estimation"], ["Form Analysis", "/features/form-analysis"], ["3D Throw", "/features/3d-throw"], ["DGFA Caddie", "/features/caddie"]] },
+  { t: "Learn", l: [["Technology", "/technology"], ["Guides", "/blog"], ["Compare your options", "/compare"]] },
+  { t: "Get the app", l: [["App Store", APP.iosUrl], ["Google Play", APP.androidUrl]] },
+  { t: "Company", l: [["Support", `mailto:${SUPPORT_EMAIL}`], ["Privacy", "/privacy"], ["Terms", "/terms"], ["Delete account", "/delete-account"]] },
+];
 
 export function Footer() {
-  const year = new Date().getFullYear();
   return (
-    <footer className="border-t border-line bg-ink-950">
-      <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="max-w-xs">
-          <Brand />
-          <p className="mt-4 text-[14px] leading-relaxed text-fog-400">
-            Disc golf form analysis on your phone. Graded against a real coach, rebuilt in 3D, fixed with a drill.
-          </p>
-        </div>
-        <div>
-          <p className="label mb-4">Product</p>
-          <ul className="space-y-2.5 text-[14px]">
-            {NAV.filter((n) => n.href.startsWith("/features")).map((n) => (
-              <li key={n.href}>
-                <Link href={n.href} className="text-fog-200 hover:text-white">
-                  {n.label}
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link href="/compare" className="text-fog-200 hover:text-white">
-                Compare training apps
-              </Link>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <p className="label mb-4">Learn</p>
-          <ul className="space-y-2.5 text-[14px]">
-            <li>
-              <Link href="/blog" className="text-fog-200 hover:text-white">
-                Guides
-              </Link>
-            </li>
-            <li>
-              <a href={APP.iosUrl} target="_blank" rel="noopener noreferrer" className="text-fog-200 hover:text-white">
-                App Store
-              </a>
-            </li>
-            <li>
-              <a href={APP.androidUrl} target="_blank" rel="noopener noreferrer" className="text-fog-200 hover:text-white">
-                Google Play
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <p className="label mb-4">Company</p>
-          <ul className="space-y-2.5 text-[14px]">
-            <li>
-              <a href={`mailto:${SUPPORT_EMAIL}`} className="text-fog-200 hover:text-white">
-                Support
-              </a>
-            </li>
-            <li>
-              <Link href="/privacy" className="text-fog-200 hover:text-white">
-                Privacy
-              </Link>
-            </li>
-            <li>
-              <Link href="/terms" className="text-fog-200 hover:text-white">
-                Terms
-              </Link>
-            </li>
-            <li>
-              <Link href="/delete-account" className="text-fog-200 hover:text-white">
-                Delete account
-              </Link>
-            </li>
-          </ul>
-        </div>
+    <footer className="wrap pb-10 pt-16">
+      <div className="grid grid-cols-2 gap-10 lg:grid-cols-4">
+        {COLS.map((c) => (
+          <div key={c.t}>
+            <p className="mb-3 text-[14px] font-medium text-ink">{c.t}</p>
+            <ul className="space-y-2 text-[14px] text-mute">
+              {c.l.map(([t, h]) => (
+                <li key={h}>
+                  {h.startsWith("/") ? (
+                    <Link href={h} className="hover:text-ink">
+                      {t}
+                    </Link>
+                  ) : (
+                    <a href={h} className="hover:text-ink" {...(h.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+                      {t}
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </div>
-      <div className="border-t border-line">
-        <div className="wrap flex flex-col gap-2 py-6 text-[12px] text-fog-600 sm:flex-row sm:items-center sm:justify-between">
-          <p>
-            © {year} {COMPANY}. All rights reserved.
-          </p>
-          <p className="font-mono uppercase tracking-label">Made for disc golfers</p>
-        </div>
-      </div>
+      <p className="mt-14 border-t border-line pt-6 text-[13px] text-mute">
+        © {new Date().getFullYear()} {COMPANY}. All rights reserved.
+      </p>
     </footer>
   );
 }

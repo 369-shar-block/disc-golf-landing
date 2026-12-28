@@ -8,7 +8,7 @@ const COLS = ["Disc Golf Form Analyzer", "Private lesson", "Sensor disc (e.g. Te
 const ROWS: { k: string; v: [Cell, Cell, Cell, Cell] }[] = [
   { k: "Looks at your body mechanics", v: [true, true, false, "Only if you know what to look for"] },
   { k: "Measures disc speed and spin", v: [false, false, true, false] },
-  { k: "Graded against an ideal form", v: ["A coach's ideal, 20 faults", "The coach's eye", false, false] },
+  { k: "Finds the main fault", v: [true, true, false, "Only if you know what to look for"] },
   { k: "The fix and a drill", v: [true, true, false, false] },
   { k: "See the throw in 3D", v: [true, false, false, false] },
   { k: "Live, in-person correction", v: [false, true, false, false] },
@@ -19,29 +19,29 @@ const ROWS: { k: string; v: [Cell, Cell, Cell, Cell] }[] = [
 function Mark({ c }: { c: Cell }) {
   if (c === true)
     return (
-      <svg viewBox="0 0 20 20" className="h-5 w-5 text-cyan-400" fill="none" stroke="currentColor" strokeWidth="2" aria-label="Yes">
+      <svg viewBox="0 0 20 20" className="h-5 w-5 text-ink" fill="none" stroke="currentColor" strokeWidth="2" aria-label="Yes">
         <path d="M4 10.5l3.5 3.5L16 6" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     );
   if (c === false)
     return (
-      <svg viewBox="0 0 20 20" className="h-4 w-4 text-fog-600" fill="none" stroke="currentColor" strokeWidth="2" aria-label="No">
+      <svg viewBox="0 0 20 20" className="h-4 w-4 text-black/30" fill="none" stroke="currentColor" strokeWidth="2" aria-label="No">
         <path d="M5 10h10" strokeLinecap="round" />
       </svg>
     );
-  return <span className="text-[14px] text-fog-200">{c}</span>;
+  return <span className="text-[15px] text-ink">{c}</span>;
 }
 
 export function CompareTable({ className = "" }: { className?: string }) {
   return (
-    <div className={`panel overflow-x-auto ${className}`}>
+    <div className={`-mx-6 overflow-x-auto px-6 sm:mx-0 sm:px-0 ${className}`}>
       <table className="w-full min-w-[720px] border-collapse text-left">
         <thead>
           <tr className="border-b border-line">
-            <th className="w-[26%] p-5" />
+            <th className="w-[26%] py-5 pr-5" />
             {COLS.map((c, i) => (
-              <th key={c} scope="col" className={`p-5 align-bottom ${i === 0 ? "bg-cyan-400/[0.06]" : ""}`}>
-                <span className={`font-mono text-[11px] font-normal uppercase tracking-label ${i === 0 ? "text-cyan-400" : "text-fog-400"}`}>{c}</span>
+              <th key={c} scope="col" className={`p-5 align-bottom ${i === 0 ? "bg-mist" : ""}`}>
+                <span className="text-[15px] font-semibold text-ink">{c}</span>
               </th>
             ))}
           </tr>
@@ -49,11 +49,11 @@ export function CompareTable({ className = "" }: { className?: string }) {
         <tbody>
           {ROWS.map((r) => (
             <tr key={r.k} className="border-b border-line last:border-0">
-              <th scope="row" className="p-5 text-[15px] font-medium text-white">
+              <th scope="row" className="py-5 pr-5 text-[16px] font-medium text-ink">
                 {r.k}
               </th>
               {r.v.map((c, i) => (
-                <td key={i} className={`p-5 align-middle ${i === 0 ? "bg-cyan-400/[0.06]" : ""}`}>
+                <td key={i} className={`p-5 align-middle ${i === 0 ? "bg-mist" : ""}`}>
                   <Mark c={c} />
                 </td>
               ))}
