@@ -47,7 +47,7 @@ export default function Page() {
       label="Technology"
       title="It watches the second you can't."
       intro="A throw happens faster than you can feel it. Disc Golf Form Analyzer uses machine learning and computer vision to follow your whole body through it, from one ordinary phone video."
-      visual={<ThrowVideo className="mx-auto h-auto w-full max-w-[380px] rounded-[28px]" />}
+      visual={<ThrowVideo name="throw" className="mx-auto h-auto w-full max-w-[380px] rounded-[28px]" />}
       faqs={FAQS}
       ctaTitle="Put it on your own throw."
     >

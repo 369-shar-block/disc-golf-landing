@@ -48,12 +48,12 @@ reviews, never edited or invented).
 - White, one light gray (`mist`), near-black text (`ink`), one typeface (Inter Tight), a lot of space. Sentence case.
 - Color is used for one thing: `signal` orange, the path of the throwing hand. No gradients, glow, neon, badges or mono labels.
 - Buttons are black pills with white text. Hairlines instead of boxes.
-- Visuals: `Clip` plays the silent loops in `public/media/`. `throw` = Shar's throw with tracked lines. `side/behind/above` = his real
+- Visuals: `Clip` plays the silent loops in `public/media/`. `alecia` = Alecia's throw and `throw` = Shar's throw, both with tracked lines. `side/behind/above` = his real
   3D body. `power/cause/perfect/fix` = the mockup Shar loves (`formcheck/mockup/perfect_throw`), shown by `NextUpdate`. **It is not in
   the live app: keep "Coming in the next update" until it ships.** Render source: `AppData/Local/dgfa-data/site_clips` (`node shoot.cjs film`).
 - Shar called the code-drawn 3D figure "hella cheap" (2026-12-28): removed, do not bring a stick figure or flat silhouette back.
 - The old App Store posters were removed: neon, "LLM-Powered" in the picture, garbled disc names.
-- No player's face without their yes. Shar is the person in `throw.mp4`.
+- `alecia.mp4` (hero, Pose Estimation page) = Alecia, a creator Shar works with; he has full rights to her clips (2026-12-28). `throw.mp4` (Technology page) = Shar. Source of her clip: `formcheck/mockup/alecia/make.py`.
 - Tokens in `tailwind.config.ts`, classes in `app/globals.css` (`.wrap .label .display .lede .panel .link .article`).
 - `how-to-judge-a-disc-golf-form-app.mdx` stays `draft: true` until the new form model is live (it tells readers to test that the
   same video gives the same answer twice; the current app does not always pass).
