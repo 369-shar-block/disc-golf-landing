@@ -29,7 +29,11 @@ SEO target since 2026-11-11 (a competitor launched a 3D form feature): rank firs
 analysis and anything about improving disc golf form. 3D cluster: `/features/3d-throw` + posts
 `disc-golf-3d-form-analysis` (cornerstone), `how-to-read-your-disc-golf-throw-in-3d`,
 `compare-disc-golf-throws-side-by-side`; pillars `disc-golf-form-analysis-guide`, `how-to-get-better-at-disc-golf`.
-Never name the competitor on the site.
+**DG Pocket Coach may be named since 2026-12-30 (Shar)**, in two articles: `disc-golf-form-analyzer-vs-dg-pocket-coach` and
+`dg-pocket-coach-alternative`. Only facts from its own store pages and website, with the date checked (2026-12-30: $70/yr or $8/mo, App Store since
+2026-12-04 and on Google Play before that, rear angle analysis "upcoming"). Recheck them every few months. Do not write that they copied us or how their app is trained: not known.
+**12 selling articles added 2026-12-30** from `formcheck/anyvideo/COPY_BANK.md` (our own counts of 298 form checks, never a quote). 2.8.0 with our own
+model is live, so articles may say: 8 backhand checks, own throw fixed in 3D, 24 3D drills, trained on more than 300 real throws, same backhand video same answer.
 
 ## Facts live in ONE file: `lib/seo.tsx`
 
