@@ -83,8 +83,8 @@ export default function Page() {
           on ordinary phones, from every angle people actually film from, and measure what separates the ones that work from the ones that leak power.
         </p>
         <p>
-          Out of that we are building our own form model, trained on disc golf throws and nothing else. We build for one thing, to be the most accurate form analysis in disc golf: right on
-          a shaky phone clip from a real course, not only in a studio. It is coming in the next update. How it works inside stays with us.
+          Out of that we built our own form model, trained on disc golf throws and nothing else. We build for one thing, to be the most accurate form analysis in disc golf: right on
+          a shaky phone clip from a real course, not only in a studio. It is in the app now. How it works inside stays with us.
         </p>
       </Band>
       <Band title="Read more.">

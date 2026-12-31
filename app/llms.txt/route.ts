@@ -25,7 +25,7 @@ export function GET() {
 - Users: ${APP.accounts} accounts; ${APP.throwsAnalyzed} throws analyzed.
 - Technology: developed in-house by Axiom Trinity Labs from its own research into disc golf throws, using machine learning and computer vision. No sensors, no manual marking of frames.
 - Covers the whole throw: posture, reach-back, footwork, plant and brace, hips and shoulders, power pocket, weight shift, finish. It only judges what the filmed camera angle can show.
-- In development for the next update (not yet in the app): a new in-house form model trained on real disc golf throws filmed on ordinary phones, with Power Flow, root cause, a corrected 3D version of your own throw, and progress tracking.
+- New in version 2.8.0 (December 2026): our own form model with 8 backhand form checks measured against real pro throws, your own throw in 3D with the one mistake fixed, 24 drills in 3D, Compare (any two throws, on video and in 3D) and Insights over your last throws.
 
 ## Features
 - [Technology](${SITE_URL}/technology): how machine learning and computer vision turn one phone video into a form analysis, and what they cannot see.
