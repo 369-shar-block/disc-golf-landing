@@ -1,3 +1,4 @@
+import { APP } from "@/lib/seo";
 import { Clip } from "./Clip";
 
 // Preview of the next update. NOT in the live app yet: the "Coming in the next update" line must
@@ -15,7 +16,7 @@ export function NextUpdate() {
       <div className="wrap text-center">
         <p className="text-[17px] font-medium text-[#d7f25a]">Coming in the next update</p>
         <h2 className="display mx-auto mt-3 max-w-3xl !text-white text-[40px] sm:text-[64px]">Where does your power go?</h2>
-        <p className="lede mx-auto mt-5 max-w-xl !text-white/70">Our own form model, trained on real disc golf throws filmed on ordinary phones. This is a preview, on a real throw.</p>
+        <p className="lede mx-auto mt-5 max-w-xl !text-white/70">Our form model was trained on {APP.trainingVideos} videos of disc golf throws. This is a preview, on a real throw.</p>
       </div>
       <ul className="mx-auto mt-14 flex max-w-[86rem] snap-x snap-mandatory gap-4 overflow-x-auto px-6 pb-4 [scrollbar-width:none] sm:px-8 lg:grid lg:grid-cols-4 lg:gap-6">
         {STEPS.map((s) => (

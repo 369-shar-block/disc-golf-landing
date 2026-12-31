@@ -4,7 +4,8 @@
 //
 // Every number must be real. Sources (2026-10-02):
 //  - rating / count: itunes.apple.com/lookup?id=6755727208 (4.31 avg, 52 ratings)
-//  - accounts / throws analyzed: production Supabase (15,017 accounts, 17,002 analyses)
+//  - accounts: production Supabase (15,017 accounts)
+//  - training videos and throws analyzed: figures supplied by Shar on 2026-12-31
 
 export const SITE_URL = "https://www.dgformanalyzer.com";
 export const COMPANY = "Axiom Trinity Labs, LLC"; // must match App Store Connect / Play Console
@@ -28,7 +29,8 @@ export const APP = {
   trialDays: 3,
   currency: "USD",
   accounts: "15,000+",
-  throwsAnalyzed: "17,000+",
+  throwsAnalyzed: "30,000+",
+  trainingVideos: "5,000",
 } as const;
 
 export const NAV = [
