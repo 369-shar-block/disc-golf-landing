@@ -22,7 +22,7 @@ export function GET() {
 - Platforms: iOS (App Store) and Android (Google Play). AR placement in 3D Throw is iPhone-only.
 - Price: $${APP.priceYearly} per year after a ${APP.trialDays}-day free trial.
 - App Store rating: ${APP.ratingValue} out of 5 (${APP.ratingCount} ratings).
-- Users: ${APP.accounts} accounts; ${APP.throwsAnalyzed} throws analyzed.
+- Users: ${APP.downloads} downloads; ${APP.throwsAnalyzed} throws analyzed.
 - Technology: developed in-house by Axiom Trinity Labs from its own research into disc golf throws, using machine learning and computer vision. No sensors, no manual marking of frames.
 - Covers the whole throw: posture, reach-back, footwork, plant and brace, hips and shoulders, power pocket, weight shift, finish. It only judges what the filmed camera angle can show.
 - New in version 2.8.0 (December 2026): our own form model with 8 backhand form checks measured against real pro throws, your own throw in 3D with the one mistake fixed, 24 drills in 3D, Compare (any two throws, on video and in 3D) and Insights over your last throws.

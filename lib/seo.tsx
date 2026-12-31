@@ -3,8 +3,8 @@
 // AI assistants ("entity consistency"). Change a number here and it changes everywhere.
 //
 // Every number must be real. Sources (2026-10-02):
-//  - rating / count: itunes.apple.com/lookup?id=6755727208 (4.31 avg, 52 ratings)
-//  - accounts: production Supabase (15,017 accounts)
+//  - rating / count: itunes.apple.com/lookup?id=6755727208 (4.31 avg, 62 ratings, 2026-12-31)
+//  - downloads: App Store sales reports + Google Play, see the line below
 //  - training videos and throws analyzed: figures supplied by Shar on 2026-12-31
 
 export const SITE_URL = "https://www.dgformanalyzer.com";
@@ -24,11 +24,11 @@ export const APP = {
   iosUrl: "https://apps.apple.com/us/app/disc-golf-form-analyzer/id6755727208",
   androidUrl: "https://play.google.com/store/apps/details?id=com.axiomtrinitylabs.discgolfform",
   ratingValue: 4.3,
-  ratingCount: 52,
+  ratingCount: 62,
   priceYearly: 39.99,
   trialDays: 3,
   currency: "USD",
-  accounts: "15,000+",
+  downloads: "20,000+", // 2026-12-31: 16,797 first-time iPhone downloads since Feb 2026 + 5,000+ on Google Play,
   throwsAnalyzed: "30,000+",
   trainingVideos: "5,000",
 } as const;
@@ -48,7 +48,7 @@ export const FAQS: Faq[] = [
   {
     question: "How does Disc Golf Form Analyzer work?",
     answer:
-      "Film one throw with your phone and upload it. Machine learning models track your body frame by frame. It then shows you the main fault, why it costs you distance, and the drill that fixes it. You can also rebuild the throw as a 3D body and view it from any angle.",
+      "Film one throw with your phone and upload it. Machine learning models track your body frame by frame. For a backhand it runs 8 form checks against real pro throws, shows you the one thing to fix first on your own video, then your own throw in 3D with that mistake gone and the drills for it.",
   },
   {
     question: "What technology does it use?",
@@ -73,7 +73,7 @@ export const FAQS: Faq[] = [
   {
     question: "Does it work for backhand and forehand?",
     answer:
-      "Yes. Pose Estimation covers both backhand and forehand. Form Analysis also covers putts.",
+      "Yes, forehands are analyzed and compared too. The 8 form checks, the fixed 3D throw and the drills are made for backhands.",
   },
   {
     question: "Can I analyze my disc golf form in 3D?",

@@ -48,10 +48,10 @@ export function Reviews({ count = 3 }: { count?: number }) {
 
 export function Pricing() {
   const items = [
-    "Pose Estimation for backhand and forehand",
-    "Form Analysis with the fix and a drill",
-    "3D Throw and side-by-side compare",
-    "DGFA Caddie, the drill library and chat",
+    "8 form checks for your backhand",
+    "Your own throw fixed in 3D",
+    "Compare any two throws, on video and in 3D",
+    "24 drills in 3D, Insights and Ask a question",
   ];
   return (
     <div>

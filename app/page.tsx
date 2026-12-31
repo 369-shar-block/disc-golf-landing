@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 
 const NUMBERS = [
   { k: APP.throwsAnalyzed, v: "throws analyzed" },
-  { k: APP.accounts, v: "disc golfers signed up" },
+  { k: APP.downloads, v: "disc golfers downloaded the app" },
   { k: `${APP.ratingValue}`, v: `on the App Store, ${APP.ratingCount} ratings` },
 ];
 
