@@ -49,8 +49,8 @@ export default function PrivacyPolicy() {
             </ul>
             <h3 className="text-xl font-semibold text-text-primary mt-6 mb-3">Using your videos to train our form analysis</h3>
             <ul className="list-disc list-inside ml-4 mt-2 space-y-2">
-              <li><strong className="text-text-primary">From January 10, 2027:</strong> We may keep and use videos you upload on or after this date, and the body movement data we measure from them, to train and test our own disc golf AI models.</li>
-              <li><strong className="text-text-primary">Earlier videos:</strong> We only use videos uploaded before this date if you told us directly that we can.</li>
+              <li><strong className="text-text-primary">Accounts created on or after January 2, 2027:</strong> We may keep and use the videos you upload, and the body movement data we measure from them, to train and test our own disc golf AI models.</li>
+              <li><strong className="text-text-primary">Older accounts:</strong> We do not use your videos for training unless you told us directly that we can.</li>
               <li><strong className="text-text-primary">You can say no at any time:</strong> Email <a href="mailto:support@axiomtrinitylabs.com" className="link">support@axiomtrinitylabs.com</a> from your account email. We will stop using your videos and delete our training copies. The app works the same either way.</li>
               <li><strong className="text-text-primary">Never public:</strong> We do not show your videos publicly, use them in marketing, or sell them.</li>
               <li><strong className="text-text-primary">Under 18:</strong> We do not want to train on videos of anyone under 18. If you are under 18, or a parent of someone who is, email us and we will leave those videos out.</li>
@@ -288,7 +288,7 @@ export default function PrivacyPolicy() {
               <ul className="space-y-2">
                 <li>✅ We collect only what's necessary to provide our service</li>
                 <li>✅ Your replay videos are saved privately to your account</li>
-                <li>✅ From January 10, 2027 we may use new uploads to train our form analysis. You can say no at any time</li>
+                <li>✅ If you created your account on or after January 2, 2027, your uploads may be used to train our form analysis, and you can say no at any time</li>
                 <li>✅ We do NOT sell your data to anyone</li>
                 <li>✅ We use analytics (Amplitude) to improve the app, not for advertising</li>
                 <li>✅ Install attribution (AppsFlyer) requires your permission on iOS</li>

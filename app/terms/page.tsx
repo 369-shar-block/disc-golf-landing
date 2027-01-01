@@ -162,7 +162,7 @@ export default function TermsOfService() {
               <li>Process your videos through our AI analysis system</li>
               <li>Store your videos, replays and analysis results</li>
               <li>Display content back to you within the App</li>
-              <li>Train and test our own disc golf AI models with videos you upload on or after January 10, 2027, and with earlier videos only if you told us directly that we can</li>
+              <li>Train and test our own disc golf AI models with videos you upload, if you created your account on or after January 2, 2027. If your account is older, only if you told us directly that we can</li>
             </ul>
             <p className="mt-4 italic">
               We do NOT show your videos publicly, use them for marketing, or sell them. You can tell us at any time not to use your videos for training by emailing <a href="mailto:support@axiomtrinitylabs.com" className="link">support@axiomtrinitylabs.com</a>.
@@ -216,7 +216,7 @@ export default function TermsOfService() {
             </p>
             <ul className="list-disc list-inside ml-4 mt-2 space-y-2">
               <li>Replay videos are saved privately to your account</li>
-              <li>From January 10, 2027 new uploads may be used to train our form analysis, and you can say no at any time</li>
+              <li>If you created your account on or after January 2, 2027, your uploads may be used to train our form analysis, and you can say no at any time</li>
               <li>We do NOT sell your personal data</li>
               <li>Analysis results are stored securely in your account</li>
             </ul>
