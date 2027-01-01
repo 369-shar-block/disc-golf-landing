@@ -11,7 +11,7 @@ export default function PrivacyPolicy() {
           Privacy Policy
         </h1>
         <p className="text-text-secondary mb-8">
-          Last Updated: February 16, 2026
+          Last Updated: January 1, 2027
         </p>
 
         <div className="space-y-8 text-text-secondary leading-relaxed">
@@ -41,13 +41,20 @@ export default function PrivacyPolicy() {
             <h3 className="text-xl font-semibold text-text-primary mt-6 mb-3">2. Video Content</h3>
             <p>When you use our form analysis feature:</p>
             <ul className="list-disc list-inside ml-4 mt-2 space-y-2">
-              <li><strong className="text-text-primary">Video Files:</strong> Temporarily processed for AI analysis, then discarded</li>
+              <li><strong className="text-text-primary">Video Files:</strong> The videos you upload for analysis, and throws you save in the app</li>
+              <li><strong className="text-text-primary">Replay Videos:</strong> A copy of your throw with our drawings on it, and pictures from it, saved to your account so you can look at it again</li>
+              <li><strong className="text-text-primary">Body Movement Data:</strong> The positions of your joints during the throw, measured from your video</li>
               <li><strong className="text-text-primary">Analysis Results:</strong> Text-based feedback stored in your account history</li>
               <li><strong className="text-text-primary">Metadata:</strong> Upload date, throw type, and analysis timestamp</li>
             </ul>
-            <p className="mt-4 italic">
-              Note: We do NOT permanently store your video files. Videos are processed in real-time and immediately deleted after analysis.
-            </p>
+            <h3 className="text-xl font-semibold text-text-primary mt-6 mb-3">Using your videos to train our form analysis</h3>
+            <ul className="list-disc list-inside ml-4 mt-2 space-y-2">
+              <li><strong className="text-text-primary">From January 10, 2027:</strong> We may keep and use videos you upload on or after this date, and the body movement data we measure from them, to train and test our own disc golf AI models.</li>
+              <li><strong className="text-text-primary">Earlier videos:</strong> We only use videos uploaded before this date if you told us directly that we can.</li>
+              <li><strong className="text-text-primary">You can say no at any time:</strong> Email <a href="mailto:support@axiomtrinitylabs.com" className="link">support@axiomtrinitylabs.com</a> from your account email. We will stop using your videos and delete our training copies. The app works the same either way.</li>
+              <li><strong className="text-text-primary">Never public:</strong> We do not show your videos publicly, use them in marketing, or sell them.</li>
+              <li><strong className="text-text-primary">Under 18:</strong> We do not want to train on videos of anyone under 18. If you are under 18, or a parent of someone who is, email us and we will leave those videos out.</li>
+            </ul>
 
             <h3 className="text-xl font-semibold text-text-primary mt-6 mb-3">3. Usage Data</h3>
             <p>We automatically collect certain information when you use our app:</p>
@@ -74,6 +81,7 @@ export default function PrivacyPolicy() {
               <li><strong className="text-text-primary">Provide Services:</strong> Process videos, generate AI analysis, and display results</li>
               <li><strong className="text-text-primary">Account Management:</strong> Authenticate users, manage subscriptions, and store analysis history</li>
               <li><strong className="text-text-primary">Improve Our App:</strong> Analyze usage patterns, fix bugs, and develop new features</li>
+              <li><strong className="text-text-primary">Train Our Models:</strong> Make our form analysis more accurate, as described under Video Content</li>
               <li><strong className="text-text-primary">Communication:</strong> Send important updates, subscription notifications, and support responses</li>
               <li><strong className="text-text-primary">Security:</strong> Detect and prevent fraud, unauthorized access, and abuse</li>
               <li><strong className="text-text-primary">Legal Compliance:</strong> Comply with applicable laws and regulations</li>
@@ -87,14 +95,14 @@ export default function PrivacyPolicy() {
             <h3 className="text-xl font-semibold text-text-primary mt-6 mb-3">1. Supabase (Database & Authentication)</h3>
             <ul className="list-disc list-inside ml-4 mt-2 space-y-2">
               <li><strong className="text-text-primary">Purpose:</strong> Secure user authentication and data storage</li>
-              <li><strong className="text-text-primary">Data Shared:</strong> Email, name, analysis history</li>
+              <li><strong className="text-text-primary">Data Shared:</strong> Email, name, analysis history, uploaded and replay videos</li>
               <li><strong className="text-text-primary">Privacy Policy:</strong> <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer" className="link">supabase.com/privacy</a></li>
             </ul>
 
             <h3 className="text-xl font-semibold text-text-primary mt-6 mb-3">2. Custom Disc Golf AI (Video Analysis)</h3>
             <ul className="list-disc list-inside ml-4 mt-2 space-y-2">
               <li><strong className="text-text-primary">Purpose:</strong> AI-powered form analysis using our proprietary disc golf model</li>
-              <li><strong className="text-text-primary">Data Shared:</strong> Video content (temporarily processed for analysis, not permanently stored)</li>
+              <li><strong className="text-text-primary">Data Shared:</strong> Video content</li>
               <li><strong className="text-text-primary">Model:</strong> Custom-trained on disc golf mechanics including release angles, reach-back depth, brace timing, weight transfer, and follow-through patterns</li>
             </ul>
 
@@ -136,7 +144,7 @@ export default function PrivacyPolicy() {
               <li><strong className="text-text-primary">Encryption:</strong> All data transmitted between your device and our servers uses HTTPS/TLS encryption</li>
               <li><strong className="text-text-primary">Password Security:</strong> Passwords are hashed using bcrypt and never stored in plain text</li>
               <li><strong className="text-text-primary">Database Security:</strong> Row-Level Security (RLS) ensures users can only access their own data</li>
-              <li><strong className="text-text-primary">Video Processing:</strong> Videos are processed in memory and never written to persistent storage</li>
+              <li><strong className="text-text-primary">Video Storage:</strong> Videos are kept in private storage that other users cannot open</li>
               <li><strong className="text-text-primary">Access Controls:</strong> Strict authentication and authorization on all API endpoints</li>
             </ul>
             <p className="mt-4 italic">
@@ -150,7 +158,8 @@ export default function PrivacyPolicy() {
             <ul className="list-disc list-inside ml-4 mt-2 space-y-2">
               <li><strong className="text-text-primary">Account Data:</strong> Retained as long as your account is active</li>
               <li><strong className="text-text-primary">Analysis History:</strong> Stored indefinitely for subscribers</li>
-              <li><strong className="text-text-primary">Video Files:</strong> Deleted immediately after processing (typically within 60 seconds)</li>
+              <li><strong className="text-text-primary">Replay Videos and Saved Throws:</strong> Kept in your account so you can watch them again. Email us to have them deleted</li>
+              <li><strong className="text-text-primary">Training Copies:</strong> Kept while they are useful for training, or until you ask us to delete them</li>
               <li><strong className="text-text-primary">Deleted Accounts:</strong> All personal data permanently deleted within 30 days of account deletion</li>
             </ul>
           </section>
@@ -165,9 +174,10 @@ export default function PrivacyPolicy() {
               <li><strong className="text-text-primary">Deletion:</strong> Request permanent deletion of your account and all associated data</li>
               <li><strong className="text-text-primary">Export:</strong> Download your analysis history in a portable format</li>
               <li><strong className="text-text-primary">Opt-Out:</strong> Unsubscribe from marketing communications (we don't send marketing emails currently)</li>
+              <li><strong className="text-text-primary">No Training:</strong> Tell us not to use your videos to train our models</li>
             </ul>
             <p className="mt-4">
-              To exercise any of these rights, contact us at <a href="mailto:privacy@discgolfformanalyzer.com" className="link">privacy@discgolfformanalyzer.com</a>
+              To exercise any of these rights, contact us at <a href="mailto:support@axiomtrinitylabs.com" className="link">support@axiomtrinitylabs.com</a>
             </p>
           </section>
 
@@ -264,7 +274,7 @@ export default function PrivacyPolicy() {
               If you have questions about this Privacy Policy or our data practices, please contact us:
             </p>
             <div className="mt-4 bg-surface/50 border border-glass-border rounded-xl p-6">
-              <p><strong className="text-text-primary">Email:</strong> <a href="mailto:privacy@discgolfformanalyzer.com" className="link">privacy@discgolfformanalyzer.com</a></p>
+              <p><strong className="text-text-primary">Email:</strong> <a href="mailto:support@axiomtrinitylabs.com" className="link">support@axiomtrinitylabs.com</a></p>
               <p className="mt-2"><strong className="text-text-primary">Support:</strong> <a href="mailto:support@axiomtrinitylabs.com" className="link">support@axiomtrinitylabs.com</a></p>
               <p className="mt-2"><strong className="text-text-primary">Response Time:</strong> We aim to respond within 48 hours</p>
             </div>
@@ -277,7 +287,8 @@ export default function PrivacyPolicy() {
               <p className="font-semibold text-text-primary mb-3">In Plain English:</p>
               <ul className="space-y-2">
                 <li>✅ We collect only what's necessary to provide our service</li>
-                <li>✅ Your videos are NOT stored permanently (deleted after analysis)</li>
+                <li>✅ Your replay videos are saved privately to your account</li>
+                <li>✅ From January 10, 2027 we may use new uploads to train our form analysis. You can say no at any time</li>
                 <li>✅ We do NOT sell your data to anyone</li>
                 <li>✅ We use analytics (Amplitude) to improve the app, not for advertising</li>
                 <li>✅ Install attribution (AppsFlyer) requires your permission on iOS</li>

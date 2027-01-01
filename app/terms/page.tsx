@@ -11,7 +11,7 @@ export default function TermsOfService() {
           Terms of Use (EULA)
         </h1>
         <p className="text-text-secondary mb-8">
-          Last Updated: February 16, 2026
+          Last Updated: January 1, 2027
         </p>
 
         <div className="space-y-8 text-text-secondary leading-relaxed">
@@ -160,11 +160,12 @@ export default function TermsOfService() {
             </p>
             <ul className="list-disc list-inside ml-4 mt-2 space-y-2">
               <li>Process your videos through our AI analysis system</li>
-              <li>Store analysis results in your account</li>
+              <li>Store your videos, replays and analysis results</li>
               <li>Display content back to you within the App</li>
+              <li>Train and test our own disc golf AI models with videos you upload on or after January 10, 2027, and with earlier videos only if you told us directly that we can</li>
             </ul>
             <p className="mt-4 italic">
-              We do NOT use your videos for marketing, training AI models, or any purpose other than providing analysis to you.
+              We do NOT show your videos publicly, use them for marketing, or sell them. You can tell us at any time not to use your videos for training by emailing <a href="mailto:support@axiomtrinitylabs.com" className="link">support@axiomtrinitylabs.com</a>.
             </p>
 
             <h3 className="text-xl font-semibold text-text-primary mt-6 mb-3">6.3 Trademarks</h3>
@@ -214,7 +215,8 @@ export default function TermsOfService() {
               Key points:
             </p>
             <ul className="list-disc list-inside ml-4 mt-2 space-y-2">
-              <li>Videos are NOT permanently stored (deleted after analysis)</li>
+              <li>Replay videos are saved privately to your account</li>
+              <li>From January 10, 2027 new uploads may be used to train our form analysis, and you can say no at any time</li>
               <li>We do NOT sell your personal data</li>
               <li>Analysis results are stored securely in your account</li>
             </ul>
@@ -388,7 +390,7 @@ export default function TermsOfService() {
               For questions about these Terms, contact us:
             </p>
             <div className="mt-4 bg-surface/50 border border-glass-border rounded-xl p-6">
-              <p><strong className="text-text-primary">Email:</strong> <a href="mailto:legal@discgolfformanalyzer.com" className="link">legal@discgolfformanalyzer.com</a></p>
+              <p><strong className="text-text-primary">Email:</strong> <a href="mailto:support@axiomtrinitylabs.com" className="link">support@axiomtrinitylabs.com</a></p>
               <p className="mt-2"><strong className="text-text-primary">Support:</strong> <a href="mailto:support@axiomtrinitylabs.com" className="link">support@axiomtrinitylabs.com</a></p>
             </div>
           </section>
@@ -401,7 +403,7 @@ export default function TermsOfService() {
               <ul className="space-y-2">
                 <li>✅ Use the Service respectfully and legally</li>
                 <li>✅ Premium subscription: $49.99/year with 3-day free trial, cancel anytime</li>
-                <li>✅ You own your videos; we only analyze them (then delete)</li>
+                <li>✅ You own your videos. We never show them publicly or sell them</li>
                 <li>✅ AI analysis is educational, not guaranteed to be 100% accurate</li>
                 <li>✅ We can terminate accounts that violate these Terms</li>
                 <li>✅ Refunds handled by Apple/Google, not us</li>
